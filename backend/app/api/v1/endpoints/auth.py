@@ -28,6 +28,9 @@ async def register(
     user = await AuthService(db).register(
         email=payload.email,
         full_name=payload.full_name,
+        first_name=payload.first_name,
+        last_name=payload.last_name,
+        phone_number=payload.phone_number,
         password=payload.password,
         ip_address=ip,
     )

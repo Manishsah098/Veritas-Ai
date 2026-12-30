@@ -9,12 +9,20 @@ import {
 import { veritasApi } from '@/services/veritasApi'
 import type { User } from '@/types/api'
 
+export interface RegisterPayload {
+  email: string
+  firstName: string
+  lastName: string
+  phoneNumber?: string
+  password: string
+}
+
 interface AuthContextValue {
   user: User | null
   isLoading: boolean
   isAuthenticated: boolean
   login: (email: string, password: string) => Promise<void>
-  register: (email: string, fullName: string, password: string) => Promise<void>
+  register: (payload: RegisterPayload) => Promise<void>
   logout: () => Promise<void>
 }
 
@@ -48,9 +56,17 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     queryClient.setQueryData(['auth', 'me'], me)
   }
 
-  const register = async (email: string, fullName: string, password: string) => {
-    await veritasApi.register({ email, full_name: fullName, password })
-    await login(email, password)
+  const register = async (payload: RegisterPayload) => {
+    const fullName = `${payload.firstName} ${payload.lastName}`.trim()
+    await veritasApi.register({
+      email: payload.email,
+      full_name: fullName,
+      first_name: payload.firstName.trim(),
+      last_name: payload.lastName.trim(),
+      phone_number: payload.phoneNumber?.trim() || undefined,
+      password: payload.password,
+    })
+    await login(payload.email, payload.password)
   }
 
   const logout = async () => {

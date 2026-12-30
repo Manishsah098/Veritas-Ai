@@ -11,6 +11,9 @@ class UserResponse(BaseModel):
     id: UUID
     email: EmailStr
     full_name: str
+    first_name: Optional[str] = None
+    last_name: Optional[str] = None
+    phone_number: Optional[str] = None
     role: UserRole
     is_active: bool
     created_at: datetime

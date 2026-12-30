@@ -21,7 +21,14 @@ import type {
 
 export const veritasApi = {
   // Auth
-  register: (data: { email: string; full_name: string; password: string }) =>
+  register: (data: {
+    email: string
+    full_name?: string
+    first_name?: string
+    last_name?: string
+    phone_number?: string
+    password: string
+  }) =>
     apiRequest<User>('/auth/register', { method: 'POST', body: JSON.stringify(data) }),
   login: (data: { email: string; password: string }) =>
     apiRequest<TokenResponse>('/auth/login', { method: 'POST', body: JSON.stringify(data) }),

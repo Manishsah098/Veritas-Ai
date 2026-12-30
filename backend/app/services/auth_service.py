@@ -30,15 +30,32 @@ class AuthService:
         self.audit = AuditRepository(db)
 
     async def register(
-        self, email: str, full_name: str, password: str, ip_address: Optional[str] = None
+        self,
+        email: str,
+        password: str,
+        full_name: Optional[str] = None,
+        first_name: Optional[str] = None,
+        last_name: Optional[str] = None,
+        phone_number: Optional[str] = None,
+        ip_address: Optional[str] = None,
     ) -> User:
         existing = await self.users.get_by_email(email)
         if existing is not None:
             raise ConflictError("An account with this email already exists")
 
+        clean_first = sanitize_text(first_name) if first_name else None
+        clean_last = sanitize_text(last_name) if last_name else None
+        combined = " ".join(p for p in (clean_first, clean_last) if p).strip()
+        resolved_full_name = sanitize_text(full_name) if full_name else combined
+        if not resolved_full_name:
+            resolved_full_name = email.split("@")[0]
+
         user = User(
             email=email.lower().strip(),
-            full_name=sanitize_text(full_name),
+            full_name=resolved_full_name,
+            first_name=clean_first,
+            last_name=clean_last,
+            phone_number=sanitize_text(phone_number) if phone_number else None,
             password_hash=hash_password(password),
             role=UserRole.USER,
             is_active=True,

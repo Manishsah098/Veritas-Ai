@@ -4,6 +4,9 @@ export interface User {
   id: string
   email: string
   full_name: string
+  first_name?: string | null
+  last_name?: string | null
+  phone_number?: string | null
   role: UserRole
   is_active: boolean
   created_at?: string
