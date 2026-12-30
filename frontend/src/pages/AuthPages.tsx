@@ -187,13 +187,23 @@ export function LoginPage() {
               Forgot password?
             </Link>
           </div>
-          <PasswordInput
-            show={showPassword}
-            onToggle={() => setShowPassword((v) => !v)}
-            placeholder="Enter your password"
-            autoComplete="current-password"
-            {...register('password')}
-          />
+          <div className="relative">
+            <input
+              type={showPassword ? 'text' : 'password'}
+              {...register('password')}
+              className="veritas-input pr-10"
+              placeholder="Enter your password"
+              autoComplete="current-password"
+            />
+            <button
+              type="button"
+              onClick={() => setShowPassword((v) => !v)}
+              aria-label={showPassword ? 'Hide password' : 'Show password'}
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 transition-colors hover:text-slate-200"
+            >
+              {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+            </button>
+          </div>
           {errors.password && (
             <p className="mt-1 text-xs text-rose-400">{errors.password.message}</p>
           )}
@@ -267,13 +277,23 @@ export function RegisterPage() {
         </div>
         <div>
           <label className="mb-1.5 block text-xs font-medium text-slate-300">Password</label>
-          <PasswordInput
-            show={showPassword}
-            onToggle={() => setShowPassword((v) => !v)}
-            placeholder="Minimum 8 characters"
-            autoComplete="new-password"
-            {...register('password')}
-          />
+          <div className="relative">
+            <input
+              type={showPassword ? 'text' : 'password'}
+              {...register('password')}
+              className="veritas-input pr-10"
+              placeholder="Minimum 8 characters"
+              autoComplete="new-password"
+            />
+            <button
+              type="button"
+              onClick={() => setShowPassword((v) => !v)}
+              aria-label={showPassword ? 'Hide password' : 'Show password'}
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 transition-colors hover:text-slate-200"
+            >
+              {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+            </button>
+          </div>
           {errors.password && (
             <p className="mt-1 text-xs text-rose-400">{errors.password.message}</p>
           )}
