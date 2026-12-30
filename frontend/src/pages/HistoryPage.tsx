@@ -56,9 +56,11 @@ export function HistoryPage() {
           className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
         >
           <option value="">All statuses</option>
-          <option value="awaiting_agents">Awaiting Agents</option>
+          <option value="submitted">Submitted</option>
+          <option value="awaiting_agents">Awaiting Agent Connection</option>
           <option value="pending">Pending</option>
           <option value="processing">Processing</option>
+          <option value="under_review">Under Review</option>
           <option value="completed">Completed</option>
           <option value="failed">Failed</option>
         </select>
@@ -89,6 +91,7 @@ export function HistoryPage() {
                     {q.query_text}
                   </Link>
                   <p className="mt-0.5 text-xs text-slate-500">
+                    <span className="font-mono">{q.id.slice(0, 8)}</span> · {q.verification_category} ·{' '}
                     {new Date(q.created_at).toLocaleString()}
                   </p>
                 </div>
