@@ -1,5 +1,5 @@
 from math import ceil
-from typing import Optional
+from typing import Any, Dict, List, Optional
 from uuid import UUID
 
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -23,7 +23,7 @@ from app.schemas.query import (
 )
 from app.schemas.verdict import VerdictResponse
 from app.services.project_service import ProjectService
-from app.utils import sanitize_text
+from app.utils import canonicalize_url, sanitize_text
 
 
 class QueryService:
@@ -39,20 +39,65 @@ class QueryService:
         self.project_service = ProjectService(db)
 
     async def submit_query(
-        self, actor: User, payload: QueryCreate, ip_address: Optional[str] = None
+        self,
+        actor: User,
+        payload: QueryCreate,
+        ip_address: Optional[str] = None,
+        header_idempotency_key: Optional[str] = None,
     ) -> Query:
-        # Validate project ownership
-        await self.project_service.get_project(payload.project_id, actor)
+        idem_key = (header_idempotency_key or payload.idempotency_key or "").strip() or None
+        if idem_key is not None:
+            existing = await self.queries.get_by_idempotency_key(actor.id, idem_key)
+            if existing is not None:
+                return existing
+
+        # Validate project ownership if a project is selected
+        if payload.project_id is not None:
+            await self.project_service.get_project(payload.project_id, actor)
 
         adapter = get_agent_adapter()
         initial_status = (
-            QueryStatus.PENDING if adapter.is_configured() else QueryStatus.AWAITING_AGENTS
+            QueryStatus.SUBMITTED if adapter.is_configured() else QueryStatus.AWAITING_AGENTS
         )
+
+        # Deduplicate & canonicalize user-supplied source URLs (never pretending they are retrieved)
+        seen_canonical: set[str] = set()
+        supplied_sources: List[Dict[str, Any]] = []
+        for raw_url in payload.source_urls:
+            url_str = str(raw_url).strip()
+            canonical, domain = canonicalize_url(url_str)
+            if canonical in seen_canonical:
+                continue
+            seen_canonical.add(canonical)
+            supplied_sources.append(
+                {
+                    "url": url_str,
+                    "canonical_url": canonical,
+                    "domain": domain,
+                    "retrieved": False,
+                    "verification_status": "pending_agent_retrieval",
+                }
+            )
+
+        verification_config: Dict[str, Any] = {
+            "priority": payload.priority.value,
+            "research_depth": payload.research_depth.value,
+            "preferred_evidence_type": payload.preferred_evidence_type.value,
+            "background_context": (
+                sanitize_text(payload.background_context)
+                if payload.background_context
+                else None
+            ),
+        }
 
         query = Query(
             project_id=payload.project_id,
             user_id=actor.id,
             query_text=sanitize_text(payload.query_text),
+            verification_category=payload.verification_category.value,
+            verification_config=verification_config,
+            supplied_sources=supplied_sources,
+            idempotency_key=idem_key,
             status=initial_status,
             metadata_json={
                 **payload.metadata_json,
@@ -66,7 +111,11 @@ class QueryService:
             user_id=actor.id,
             resource_id=str(created.id),
             details={
-                "project_id": str(payload.project_id),
+                "project_id": str(payload.project_id) if payload.project_id else None,
+                "category": created.verification_category,
+                "priority": payload.priority.value,
+                "research_depth": payload.research_depth.value,
+                "supplied_sources_count": len(supplied_sources),
                 "status": created.status.value,
                 "agent_integration_connected": adapter.is_configured(),
             },
@@ -90,6 +139,7 @@ class QueryService:
         project_id: Optional[UUID] = None,
         status: Optional[QueryStatus] = None,
         search: Optional[str] = None,
+        category: Optional[str] = None,
     ) -> PaginatedResponse[QueryResponse]:
         items, total = await self.queries.list_by_user(
             user_id=actor.id,
@@ -98,6 +148,7 @@ class QueryService:
             project_id=project_id,
             status=status,
             search=search,
+            category=category,
         )
         return PaginatedResponse(
             items=[QueryResponse.model_validate(item) for item in items],
@@ -118,8 +169,8 @@ class QueryService:
         msg = (
             "Agents connected and ready."
             if connected
-            else "Agent service is not connected. Awaiting external Researcher, "
-            "Adversarial Challenger, and Evidence Verification agents."
+            else "Autonomous verification has not started. External Researcher, "
+            "Adversarial Challenger, and Evidence Verification agents are not connected."
         )
         return QueryStatusResponse(
             query_id=query.id,
