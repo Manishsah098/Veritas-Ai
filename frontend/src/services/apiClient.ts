@@ -96,7 +96,10 @@ export async function apiRequest<T>(
 
   if (!res.ok) {
     let code = 'api_error'
-    let message = `Request failed with status ${res.status}`
+    let message =
+      res.status >= 500
+        ? `Server error (${res.status}): Backend API or database is unavailable.`
+        : `Request failed with status ${res.status}`
     let details: unknown = undefined
     try {
       const payload = await res.json()
