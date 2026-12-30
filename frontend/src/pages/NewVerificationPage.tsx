@@ -1,8 +1,10 @@
 import { useMemo, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { motion } from 'framer-motion'
 import {
   AlertCircle,
+  ArrowUpRight,
   CheckCircle2,
   ChevronDown,
   ChevronUp,
@@ -84,20 +86,19 @@ export function NewVerificationPage() {
   const navigate = useNavigate()
   const queryClient = useQueryClient()
 
-  // Toast notification state
   const [toast, setToast] = useState<{ type: 'success' | 'error'; message: string } | null>(null)
   const showToast = (type: 'success' | 'error', message: string) => {
     setToast({ type, message })
     setTimeout(() => setToast(null), 4500)
   }
 
-  // 1. Project selection state
+  // Project selection
   const [projectSearch, setProjectSearch] = useState('')
   const [projectCategoryFilter, setProjectCategoryFilter] = useState('')
   const [selectedProjectId, setSelectedProjectId] = useState<string | null>(null)
   const [continueWithoutProject, setContinueWithoutProject] = useState(false)
 
-  // 2. Query & Configuration state
+  // Query & config
   const [queryText, setQueryText] = useState('')
   const [verificationCategory, setVerificationCategory] = useState<string>('Fact Checking')
   const [priority, setPriority] = useState<'Low' | 'Normal' | 'High'>('Normal')
@@ -110,22 +111,21 @@ export function NewVerificationPage() {
   const [backgroundContext, setBackgroundContext] = useState('')
   const [advancedOpen, setAdvancedOpen] = useState(false)
 
-  // 3. Source URLs state
+  // Source URLs
   const [sourceInput, setSourceInput] = useState('')
   const [sourceUrls, setSourceUrls] = useState<string[]>([])
   const [sourceError, setSourceError] = useState<string | null>(null)
 
-  // 4. Quick Create Project state
+  // Quick Create Project
   const [newProjName, setNewProjName] = useState('')
   const [newProjDesc, setNewProjDesc] = useState('')
   const [newProjCategory, setNewProjCategory] = useState('Fact Checking')
   const [newProjTags, setNewProjTags] = useState('')
 
-  // Submission & Idempotency
+  // Idempotency & submit state
   const [idempotencyKey, setIdempotencyKey] = useState(() => crypto.randomUUID())
   const [submitError, setSubmitError] = useState<string | null>(null)
 
-  // Queries
   const projectsRes = useQuery({
     queryKey: ['projects', 'workspace'],
     queryFn: () => veritasApi.listProjects(1, 100),
@@ -151,7 +151,6 @@ export function NewVerificationPage() {
 
   const selectedProject = projects.find((p) => p.id === selectedProjectId) || null
 
-  // Quick Create Project Mutation
   const createProjectMutation = useMutation({
     mutationFn: () =>
       veritasApi.createProject({
@@ -177,7 +176,6 @@ export function NewVerificationPage() {
     },
   })
 
-  // Submit Query Mutation
   const submitQueryMutation = useMutation({
     mutationFn: (payload: QueryCreatePayload) => veritasApi.submitQuery(payload),
     onSuccess: (created) => {
@@ -191,7 +189,6 @@ export function NewVerificationPage() {
     },
   })
 
-  // Source URL handlers
   const handleAddSource = () => {
     setSourceError(null)
     const trimmed = sourceInput.trim()
@@ -225,7 +222,6 @@ export function NewVerificationPage() {
     setSourceUrls((prev) => prev.filter((_, i) => i !== idx))
   }
 
-  // Readiness & validation
   const trimmedQueryLen = queryText.trim().length
   const isQueryValid = trimmedQueryLen >= 10 && trimmedQueryLen <= 5000
   const isProjectReady = continueWithoutProject || Boolean(selectedProjectId)
@@ -243,7 +239,15 @@ export function NewVerificationPage() {
     if (researchDepth && priority) score += 15
     if (sourceUrls.length > 0 || backgroundContext.trim().length > 0) score += 10
     return score
-  }, [isProjectReady, isQueryValid, verificationCategory, researchDepth, priority, sourceUrls.length, backgroundContext])
+  }, [
+    isProjectReady,
+    isQueryValid,
+    verificationCategory,
+    researchDepth,
+    priority,
+    sourceUrls.length,
+    backgroundContext,
+  ])
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
@@ -266,39 +270,50 @@ export function NewVerificationPage() {
   }
 
   return (
-    <div className="space-y-6">
+    <motion.div
+      initial={{ opacity: 0, y: 10 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.3 }}
+      className="space-y-6"
+    >
       {/* Toast Notification */}
       {toast && (
         <div
-          className={`fixed bottom-5 right-5 z-50 flex items-center gap-2.5 rounded-xl border px-4 py-3 text-sm font-medium shadow-lg ${
+          className={`fixed bottom-5 right-5 z-50 flex items-center gap-2.5 rounded-xl border px-4 py-3 text-sm font-medium shadow-2xl backdrop-blur-xl ${
             toast.type === 'success'
-              ? 'border-emerald-200 bg-emerald-50 text-emerald-800'
-              : 'border-rose-200 bg-rose-50 text-rose-800'
+              ? 'border-emerald-400/35 bg-emerald-950/85 text-emerald-200'
+              : 'border-rose-400/35 bg-rose-950/85 text-rose-200'
           }`}
         >
           {toast.type === 'success' ? (
-            <CheckCircle2 className="h-4 w-4 text-emerald-600" />
+            <CheckCircle2 className="h-4 w-4 text-emerald-400" />
           ) : (
-            <AlertCircle className="h-4 w-4 text-rose-600" />
+            <AlertCircle className="h-4 w-4 text-rose-400" />
           )}
           <span>{toast.message}</span>
         </div>
       )}
 
-      {/* 1. Page Heading */}
+      {/* Heading */}
       <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
         <div>
-          <h1 className="text-2xl font-semibold text-slate-900">New Verification Workspace</h1>
-          <p className="mt-1 text-sm text-slate-500">
-            Configure, validate, and submit structured verification requests with provenance tracking.
+          <h1 className="text-2xl font-semibold tracking-tight text-white">
+            New Verification Workspace
+          </h1>
+          <p className="mt-1 text-sm text-slate-400">
+            Configure, validate, and submit structured verification requests with provenance
+            tracking.
           </p>
         </div>
-        <Link to="/history" className="text-xs font-medium text-blue-600 hover:underline">
-          View Query History & Tracking →
+        <Link
+          to="/history"
+          className="inline-flex items-center gap-1 text-xs font-medium text-blue-400 hover:text-blue-300"
+        >
+          View Query History <ArrowUpRight className="h-3.5 w-3.5" />
         </Link>
       </div>
 
-      {/* 2. Agent Connection Status */}
+      {/* Agent Connection Status */}
       {agentStatusRes.data && !agentStatusRes.data.configured && (
         <AgentDisconnectedBanner
           missingRoles={agentStatusRes.data.missing_roles}
@@ -307,18 +322,18 @@ export function NewVerificationPage() {
       )}
 
       <form onSubmit={handleSubmit} className="grid gap-6 lg:grid-cols-3">
-        {/* Left/Main Column */}
+        {/* Main Form Column */}
         <div className="space-y-6 lg:col-span-2">
           {submitError && <ErrorState message={submitError} />}
 
-          {/* 3. Project Selection */}
+          {/* 1. Project Selection */}
           <Card>
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h2 className="flex items-center gap-2 text-base font-semibold text-slate-900">
-                <FolderKanban className="h-4 w-4 text-blue-600" />
+              <h2 className="flex items-center gap-2 text-base font-semibold text-white">
+                <FolderKanban className="h-4 w-4 text-blue-400" />
                 1. Project Selection
               </h2>
-              <label className="flex cursor-pointer items-center gap-2 text-xs font-medium text-slate-600">
+              <label className="flex cursor-pointer items-center gap-2 text-xs font-medium text-slate-300">
                 <input
                   type="checkbox"
                   checked={continueWithoutProject}
@@ -326,7 +341,7 @@ export function NewVerificationPage() {
                     setContinueWithoutProject(e.target.checked)
                     if (e.target.checked) setSelectedProjectId(null)
                   }}
-                  className="rounded border-slate-300 text-blue-600 focus:ring-blue-500"
+                  className="rounded border-slate-600 bg-obsidian-950 text-blue-500 focus:ring-blue-500/40"
                 />
                 Continue without a project
               </label>
@@ -334,21 +349,21 @@ export function NewVerificationPage() {
 
             {!continueWithoutProject && (
               <div className="mt-4 space-y-3">
-                <div className="flex flex-col gap-2 sm:flex-row">
+                <div className="flex flex-col gap-2.5 sm:flex-row">
                   <div className="relative flex-1">
-                    <Search className="absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
+                    <Search className="absolute left-3.5 top-3 h-4 w-4 text-slate-500" />
                     <input
                       type="text"
                       value={projectSearch}
                       onChange={(e) => setProjectSearch(e.target.value)}
                       placeholder="Search projects by name or description..."
-                      className="w-full rounded-lg border border-slate-300 bg-white py-2 pl-9 pr-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                      className="veritas-input pl-10"
                     />
                   </div>
                   <select
                     value={projectCategoryFilter}
                     onChange={(e) => setProjectCategoryFilter(e.target.value)}
-                    className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-blue-500 focus:outline-none"
+                    className="veritas-input sm:w-52"
                   >
                     <option value="">All Categories</option>
                     {CATEGORIES.map((c) => (
@@ -360,10 +375,12 @@ export function NewVerificationPage() {
                 </div>
 
                 {projectsRes.isLoading ? (
-                  <div className="h-24 animate-pulse rounded-lg bg-slate-100" />
+                  <div className="h-24 animate-pulse rounded-xl bg-slate-800/60" />
                 ) : filteredProjects.length === 0 ? (
                   <EmptyState
-                    title={projects.length === 0 ? 'No projects created yet' : 'No matching projects'}
+                    title={
+                      projects.length === 0 ? 'No projects created yet' : 'No matching projects'
+                    }
                     description="Use the Quick Create Project panel on the right to create one, or enable 'Continue without a project'."
                   />
                 ) : (
@@ -375,23 +392,23 @@ export function NewVerificationPage() {
                           key={p.id}
                           type="button"
                           onClick={() => setSelectedProjectId(p.id)}
-                          className={`rounded-lg border p-3 text-left transition-colors ${
+                          className={`rounded-xl border p-3.5 text-left transition-all ${
                             active
-                              ? 'border-blue-500 bg-blue-50/70 ring-1 ring-blue-500/30'
-                              : 'border-slate-200 bg-slate-50/60 hover:border-slate-300 hover:bg-white'
+                              ? 'border-blue-400/60 bg-blue-600/15 shadow-glow-blue'
+                              : 'border-slate-800 bg-obsidian-950/60 hover:border-slate-700'
                           }`}
                         >
                           <div className="flex items-center justify-between gap-2">
-                            <span className="truncate text-sm font-medium text-slate-900">
+                            <span className="truncate text-sm font-medium text-white">
                               {p.name}
                             </span>
                             {p.category && (
-                              <span className="shrink-0 rounded bg-slate-200/70 px-1.5 py-0.5 text-[10px] font-medium text-slate-700">
+                              <span className="shrink-0 rounded border border-slate-700 bg-obsidian-900 px-1.5 py-0.5 text-[10px] font-medium text-slate-300">
                                 {p.category}
                               </span>
                             )}
                           </div>
-                          <p className="mt-1 line-clamp-2 text-xs text-slate-500">
+                          <p className="mt-1 line-clamp-2 text-xs text-slate-400">
                             {p.description || 'No description provided'}
                           </p>
                         </button>
@@ -403,29 +420,29 @@ export function NewVerificationPage() {
             )}
           </Card>
 
-          {/* 4. Verification Query */}
+          {/* 2. Verification Query */}
           <Card>
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h2 className="text-base font-semibold text-slate-900">2. Verification Query</h2>
+              <h2 className="text-base font-semibold text-white">2. Verification Query</h2>
               {queryText.length > 0 && (
                 <button
                   type="button"
                   onClick={() => setQueryText('')}
-                  className="inline-flex items-center gap-1 text-xs font-medium text-slate-500 hover:text-slate-800"
+                  className="inline-flex items-center gap-1 text-xs font-medium text-slate-400 hover:text-white"
                 >
                   <X className="h-3.5 w-3.5" /> Clear query
                 </button>
               )}
             </div>
 
-            <div className="mt-3">
-              <label className="mb-1.5 block text-xs font-medium text-slate-700">
+            <div className="mt-3.5">
+              <label className="mb-1.5 block text-xs font-medium text-slate-300">
                 Verification Category
               </label>
               <select
                 value={verificationCategory}
                 onChange={(e) => setVerificationCategory(e.target.value)}
-                className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                className="veritas-input"
               >
                 {CATEGORIES.map((cat) => (
                   <option key={cat} value={cat}>
@@ -437,16 +454,16 @@ export function NewVerificationPage() {
 
             <div className="mt-4">
               <div className="mb-1.5 flex items-center justify-between">
-                <label className="text-xs font-medium text-slate-700">
+                <label className="text-xs font-medium text-slate-300">
                   Claim or Multi-Part Statement
                 </label>
                 <span
                   className={`font-mono text-xs ${
                     trimmedQueryLen > 5000
-                      ? 'text-rose-600'
+                      ? 'text-rose-400'
                       : trimmedQueryLen >= 10
-                        ? 'text-emerald-600'
-                        : 'text-slate-400'
+                        ? 'text-emerald-400'
+                        : 'text-slate-500'
                   }`}
                 >
                   {queryText.length} / 5000 (min 10)
@@ -457,13 +474,13 @@ export function NewVerificationPage() {
                 value={queryText}
                 onChange={(e) => setQueryText(e.target.value)}
                 placeholder="Enter a single claim or complex multi-part statement to verify..."
-                className="w-full rounded-lg border border-slate-300 bg-white p-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                className="veritas-input resize-y"
               />
             </div>
 
-            <div className="mt-3">
-              <p className="mb-1.5 flex items-center gap-1 text-xs font-medium text-slate-500">
-                <Sparkles className="h-3.5 w-3.5 text-blue-600" />
+            <div className="mt-3.5">
+              <p className="mb-2 flex items-center gap-1.5 text-xs font-medium text-slate-400">
+                <Sparkles className="h-3.5 w-3.5 text-blue-400" />
                 Example multi-part queries:
               </p>
               <div className="flex flex-wrap gap-2">
@@ -475,7 +492,7 @@ export function NewVerificationPage() {
                       setQueryText(ex.text)
                       setVerificationCategory(ex.category)
                     }}
-                    className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-medium text-slate-700 hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700"
+                    className="rounded-full border border-slate-700/80 bg-obsidian-950/70 px-3 py-1 text-xs font-medium text-slate-300 transition-colors hover:border-blue-400/50 hover:bg-blue-500/15 hover:text-blue-200"
                   >
                     {ex.label}
                   </button>
@@ -484,7 +501,7 @@ export function NewVerificationPage() {
             </div>
           </Card>
 
-          {/* 5. Collapsible Verification Settings */}
+          {/* 3. Collapsible Verification Configuration */}
           <Card>
             <button
               type="button"
@@ -492,31 +509,31 @@ export function NewVerificationPage() {
               className="flex w-full items-center justify-between text-left"
             >
               <div>
-                <h2 className="text-base font-semibold text-slate-900">
+                <h2 className="text-base font-semibold text-white">
                   3. Verification Configuration
                 </h2>
-                <p className="text-xs text-slate-500">
+                <p className="mt-0.5 text-xs text-slate-400">
                   Priority: {priority} · Depth: {researchDepth} · Evidence: {preferredEvidenceType}
                 </p>
               </div>
               {advancedOpen ? (
-                <ChevronUp className="h-4 w-4 text-slate-500" />
+                <ChevronUp className="h-4 w-4 text-slate-400" />
               ) : (
-                <ChevronDown className="h-4 w-4 text-slate-500" />
+                <ChevronDown className="h-4 w-4 text-slate-400" />
               )}
             </button>
 
             {advancedOpen && (
-              <div className="mt-4 space-y-4 border-t border-slate-200 pt-4">
+              <div className="mt-4 space-y-4 border-t border-slate-800 pt-4">
                 <div className="grid gap-4 sm:grid-cols-3">
                   <div>
-                    <label className="mb-1.5 block text-xs font-medium text-slate-700">
+                    <label className="mb-1.5 block text-xs font-medium text-slate-300">
                       Priority
                     </label>
                     <select
                       value={priority}
                       onChange={(e) => setPriority(e.target.value as typeof priority)}
-                      className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900"
+                      className="veritas-input"
                     >
                       {PRIORITIES.map((p) => (
                         <option key={p} value={p}>
@@ -526,13 +543,13 @@ export function NewVerificationPage() {
                     </select>
                   </div>
                   <div>
-                    <label className="mb-1.5 block text-xs font-medium text-slate-700">
+                    <label className="mb-1.5 block text-xs font-medium text-slate-300">
                       Research Depth
                     </label>
                     <select
                       value={researchDepth}
                       onChange={(e) => setResearchDepth(e.target.value as typeof researchDepth)}
-                      className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900"
+                      className="veritas-input"
                     >
                       {DEPTHS.map((d) => (
                         <option key={d} value={d}>
@@ -542,7 +559,7 @@ export function NewVerificationPage() {
                     </select>
                   </div>
                   <div>
-                    <label className="mb-1.5 block text-xs font-medium text-slate-700">
+                    <label className="mb-1.5 block text-xs font-medium text-slate-300">
                       Preferred Evidence
                     </label>
                     <select
@@ -550,7 +567,7 @@ export function NewVerificationPage() {
                       onChange={(e) =>
                         setPreferredEvidenceType(e.target.value as typeof preferredEvidenceType)
                       }
-                      className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900"
+                      className="veritas-input"
                     >
                       {EVIDENCE_TYPES.map((t) => (
                         <option key={t} value={t}>
@@ -562,7 +579,7 @@ export function NewVerificationPage() {
                 </div>
 
                 <div>
-                  <label className="mb-1.5 block text-xs font-medium text-slate-700">
+                  <label className="mb-1.5 block text-xs font-medium text-slate-300">
                     Optional Background Context
                   </label>
                   <textarea
@@ -570,25 +587,25 @@ export function NewVerificationPage() {
                     value={backgroundContext}
                     onChange={(e) => setBackgroundContext(e.target.value)}
                     placeholder="Provide timeframe constraints, jurisdiction, or domain context for future agents..."
-                    className="w-full rounded-lg border border-slate-300 bg-white p-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:outline-none"
+                    className="veritas-input resize-y"
                   />
                 </div>
               </div>
             )}
           </Card>
 
-          {/* 6. Source Management */}
+          {/* 4. Source Management */}
           <Card>
-            <h2 className="flex items-center gap-2 text-base font-semibold text-slate-900">
-              <Link2 className="h-4 w-4 text-blue-600" />
+            <h2 className="flex items-center gap-2 text-base font-semibold text-white">
+              <Link2 className="h-4 w-4 text-blue-400" />
               4. Supplied Source URLs (Optional)
             </h2>
-            <p className="mt-1 text-xs text-slate-500">
+            <p className="mt-1 text-xs text-slate-400">
               Attach reference URLs for future agent retrieval. URLs are stored as pending and are
               not fetched or verified until external agents run.
             </p>
 
-            <div className="mt-3 flex gap-2">
+            <div className="mt-3.5 flex flex-col gap-2 sm:flex-row">
               <input
                 type="url"
                 value={sourceInput}
@@ -600,32 +617,32 @@ export function NewVerificationPage() {
                   }
                 }}
                 placeholder="https://example.org/primary-report"
-                className="flex-1 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:outline-none"
+                className="veritas-input flex-1"
               />
               <Button type="button" variant="secondary" onClick={handleAddSource}>
                 <Plus className="h-4 w-4" /> Add URL
               </Button>
             </div>
-            {sourceError && <p className="mt-1.5 text-xs text-rose-600">{sourceError}</p>}
+            {sourceError && <p className="mt-1.5 text-xs text-rose-400">{sourceError}</p>}
 
             {sourceUrls.length > 0 && (
               <ul className="mt-3 space-y-2">
                 {sourceUrls.map((url, idx) => (
                   <li
                     key={url}
-                    className="flex items-center justify-between gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs"
+                    className="flex items-center justify-between gap-2 rounded-xl border border-slate-800 bg-obsidian-950/65 px-3 py-2 text-xs"
                   >
                     <div className="flex min-w-0 items-center gap-2">
-                      <ExternalLink className="h-3.5 w-3.5 shrink-0 text-slate-400" />
-                      <span className="truncate font-mono text-slate-700">{url}</span>
-                      <span className="shrink-0 rounded bg-slate-200/70 px-1.5 py-0.5 text-[10px] text-slate-600">
+                      <ExternalLink className="h-3.5 w-3.5 shrink-0 text-slate-500" />
+                      <span className="truncate font-mono text-slate-200">{url}</span>
+                      <span className="shrink-0 rounded border border-slate-700 bg-obsidian-900 px-1.5 py-0.5 text-[10px] text-slate-400">
                         Pending retrieval
                       </span>
                     </div>
                     <button
                       type="button"
                       onClick={() => handleRemoveSource(idx)}
-                      className="text-slate-400 hover:text-rose-600"
+                      className="text-slate-500 hover:text-rose-400"
                       title="Remove source"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
@@ -637,56 +654,56 @@ export function NewVerificationPage() {
           </Card>
         </div>
 
-        {/* Right Sticky Column: Readiness Summary + Submit + Quick Create Project */}
+        {/* Right Sticky Column */}
         <div className="space-y-6">
-          {/* 7. Verification Readiness Summary */}
+          {/* Verification Readiness Summary */}
           <Card>
             <div className="flex items-center justify-between">
-              <h2 className="text-sm font-semibold text-slate-900">Verification Readiness</h2>
-              <span className="font-mono text-xs font-semibold text-blue-600">
+              <h2 className="text-sm font-semibold text-white">Verification Readiness</h2>
+              <span className="font-mono text-xs font-semibold text-blue-300">
                 {completenessScore}%
               </span>
             </div>
-            <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-slate-100">
+            <div className="mt-2.5 h-1.5 overflow-hidden rounded-full bg-slate-800">
               <div
-                className="h-full rounded-full bg-blue-600 transition-all"
+                className="h-full rounded-full bg-gradient-to-r from-blue-500 via-indigo-500 to-violet-500 transition-all duration-300"
                 style={{ width: `${completenessScore}%` }}
               />
             </div>
 
-            <dl className="mt-4 space-y-2 text-xs">
+            <dl className="mt-4 space-y-2.5 text-xs">
               <div className="flex justify-between gap-2">
-                <dt className="text-slate-500">Project</dt>
-                <dd className="truncate font-medium text-slate-800">
+                <dt className="text-slate-400">Project</dt>
+                <dd className="truncate font-medium text-slate-100">
                   {continueWithoutProject
                     ? 'Standalone (No Project)'
                     : selectedProject?.name || 'Not selected'}
                 </dd>
               </div>
               <div className="flex justify-between gap-2">
-                <dt className="text-slate-500">Query Length</dt>
-                <dd className="font-mono text-slate-800">{trimmedQueryLen} chars</dd>
+                <dt className="text-slate-400">Query Length</dt>
+                <dd className="font-mono text-slate-200">{trimmedQueryLen} chars</dd>
               </div>
               <div className="flex justify-between gap-2">
-                <dt className="text-slate-500">Category</dt>
-                <dd className="font-medium text-slate-800">{verificationCategory}</dd>
+                <dt className="text-slate-400">Category</dt>
+                <dd className="font-medium text-slate-100">{verificationCategory}</dd>
               </div>
               <div className="flex justify-between gap-2">
-                <dt className="text-slate-500">Depth / Priority</dt>
-                <dd className="font-medium text-slate-800">
+                <dt className="text-slate-400">Depth / Priority</dt>
+                <dd className="font-medium text-slate-100">
                   {researchDepth} · {priority}
                 </dd>
               </div>
               <div className="flex justify-between gap-2">
-                <dt className="text-slate-500">Supplied Sources</dt>
-                <dd className="font-mono text-slate-800">{sourceUrls.length}</dd>
+                <dt className="text-slate-400">Supplied Sources</dt>
+                <dd className="font-mono text-slate-200">{sourceUrls.length}</dd>
               </div>
             </dl>
 
             {warnings.length > 0 && (
-              <div className="mt-4 rounded-lg border border-amber-200 bg-amber-50 p-2.5 text-xs text-amber-800">
-                <p className="font-medium">Before submitting:</p>
-                <ul className="mt-1 list-disc pl-4">
+              <div className="mt-4 rounded-xl border border-amber-400/25 bg-amber-950/30 p-3 text-xs text-amber-200">
+                <p className="font-medium text-amber-300">Before submitting:</p>
+                <ul className="mt-1 list-disc space-y-0.5 pl-4 text-amber-200/90">
                   {warnings.map((w) => (
                     <li key={w}>{w}</li>
                   ))}
@@ -694,24 +711,23 @@ export function NewVerificationPage() {
               </div>
             )}
 
-            {/* 8. Submit Button */}
             <Button
               type="submit"
               disabled={warnings.length > 0 || submitQueryMutation.isPending}
-              className="mt-4 w-full"
+              className="mt-4 w-full py-2.5"
             >
               <Send className="h-4 w-4" />
               {submitQueryMutation.isPending ? 'Submitting...' : 'Submit Verification Query'}
             </Button>
           </Card>
 
-          {/* 9. Quick Create Project Panel */}
+          {/* Quick Create Project */}
           <Card>
-            <h2 className="flex items-center gap-2 text-sm font-semibold text-slate-900">
-              <FolderPlus className="h-4 w-4 text-blue-600" />
+            <h2 className="flex items-center gap-2 text-sm font-semibold text-white">
+              <FolderPlus className="h-4 w-4 text-blue-400" />
               Quick Create Project
             </h2>
-            <p className="mt-1 text-xs text-slate-500">
+            <p className="mt-1 text-xs text-slate-400">
               Create and auto-select a project without losing your current query.
             </p>
             <div className="mt-4 space-y-3">
@@ -720,19 +736,19 @@ export function NewVerificationPage() {
                 value={newProjName}
                 onChange={(e) => setNewProjName(e.target.value)}
                 placeholder="Project name (required)"
-                className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:outline-none"
+                className="veritas-input"
               />
               <textarea
                 rows={2}
                 value={newProjDesc}
                 onChange={(e) => setNewProjDesc(e.target.value)}
                 placeholder="Description (optional)"
-                className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:outline-none"
+                className="veritas-input resize-y"
               />
               <select
                 value={newProjCategory}
                 onChange={(e) => setNewProjCategory(e.target.value)}
-                className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900"
+                className="veritas-input"
               >
                 {CATEGORIES.map((c) => (
                   <option key={c} value={c}>
@@ -745,7 +761,7 @@ export function NewVerificationPage() {
                 value={newProjTags}
                 onChange={(e) => setNewProjTags(e.target.value)}
                 placeholder="Tags (comma-separated, optional)"
-                className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:outline-none"
+                className="veritas-input"
               />
               <Button
                 type="button"
@@ -760,6 +776,6 @@ export function NewVerificationPage() {
           </Card>
         </div>
       </form>
-    </div>
+    </motion.div>
   )
 }

@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
+import { motion } from 'framer-motion'
 import { Button, Card, ErrorState } from '@/components/ui/Primitives'
 import { useAuth } from '@/hooks/useAuth'
 import { ApiError } from '@/services/apiClient'
@@ -42,72 +43,74 @@ export function SettingsPage() {
     }
   }
 
-  const inputClass =
-    'w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20'
-
   return (
-    <div className="space-y-6">
+    <motion.div
+      initial={{ opacity: 0, y: 10 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.3 }}
+      className="space-y-6"
+    >
       <div>
-        <h1 className="text-2xl font-semibold text-slate-900">Settings</h1>
-        <p className="mt-1 text-sm text-slate-500">
+        <h1 className="text-2xl font-semibold tracking-tight text-white">Settings</h1>
+        <p className="mt-1 text-sm text-slate-400">
           Manage your researcher profile, password security, and active session.
         </p>
       </div>
 
       <div className="grid gap-6 lg:grid-cols-2">
         <Card>
-          <h2 className="text-base font-semibold text-slate-900">Profile</h2>
+          <h2 className="text-base font-semibold text-white">Profile</h2>
           <form onSubmit={handleProfileSave} className="mt-4 space-y-4">
             <div>
-              <label className="mb-1.5 block text-xs font-medium text-slate-700">Email</label>
+              <label className="mb-1.5 block text-xs font-medium text-slate-300">Email</label>
               <input
                 type="email"
                 value={user?.email || ''}
                 disabled
-                className="w-full rounded-lg border border-slate-200 bg-slate-100 px-3 py-2 text-sm text-slate-500"
+                className="veritas-input cursor-not-allowed opacity-60"
               />
             </div>
             <div>
-              <label className="mb-1.5 block text-xs font-medium text-slate-700">Full Name</label>
+              <label className="mb-1.5 block text-xs font-medium text-slate-300">Full Name</label>
               <input
                 type="text"
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
-                className={inputClass}
+                className="veritas-input"
               />
             </div>
-            {profileMsg && <p className="text-xs font-medium text-emerald-600">{profileMsg}</p>}
+            {profileMsg && <p className="text-xs font-medium text-emerald-400">{profileMsg}</p>}
             <Button type="submit">Save Profile</Button>
           </form>
         </Card>
 
         <Card>
-          <h2 className="text-base font-semibold text-slate-900">Security</h2>
+          <h2 className="text-base font-semibold text-white">Security</h2>
           <form onSubmit={handlePasswordChange} className="mt-4 space-y-4">
             {securityErr && <ErrorState message={securityErr} />}
             <div>
-              <label className="mb-1.5 block text-xs font-medium text-slate-700">
+              <label className="mb-1.5 block text-xs font-medium text-slate-300">
                 Current Password
               </label>
               <input
                 type="password"
                 value={currentPassword}
                 onChange={(e) => setCurrentPassword(e.target.value)}
-                className={inputClass}
+                className="veritas-input"
               />
             </div>
             <div>
-              <label className="mb-1.5 block text-xs font-medium text-slate-700">
+              <label className="mb-1.5 block text-xs font-medium text-slate-300">
                 New Password (min 8 chars)
               </label>
               <input
                 type="password"
                 value={newPassword}
                 onChange={(e) => setNewPassword(e.target.value)}
-                className={inputClass}
+                className="veritas-input"
               />
             </div>
-            {securityMsg && <p className="text-xs font-medium text-emerald-600">{securityMsg}</p>}
+            {securityMsg && <p className="text-xs font-medium text-emerald-400">{securityMsg}</p>}
             <Button type="submit" variant="secondary">
               Update Password
             </Button>
@@ -116,11 +119,11 @@ export function SettingsPage() {
       </div>
 
       <Card>
-        <div className="flex items-center justify-between">
+        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
           <div>
-            <h2 className="text-base font-semibold text-slate-900">Account Session</h2>
-            <p className="text-xs text-slate-500">
-              Role: <span className="font-mono font-medium text-blue-700">{user?.role}</span>
+            <h2 className="text-base font-semibold text-white">Account Session</h2>
+            <p className="text-xs text-slate-400">
+              Role: <span className="font-mono font-medium text-blue-300">{user?.role}</span>
             </p>
           </div>
           <Button variant="danger" onClick={logout}>
@@ -128,6 +131,6 @@ export function SettingsPage() {
           </Button>
         </div>
       </Card>
-    </div>
+    </motion.div>
   )
 }
