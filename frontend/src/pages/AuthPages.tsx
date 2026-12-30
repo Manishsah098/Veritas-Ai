@@ -71,7 +71,11 @@ export function LoginPage() {
       await login(values.email, values.password)
       navigate('/dashboard')
     } catch (err) {
-      setServerError(err instanceof ApiError ? err.message : 'Unable to sign in')
+      setServerError(
+        err instanceof ApiError
+          ? err.message
+          : 'Cannot reach backend API. Make sure the backend server is running on port 8000.'
+      )
     }
   }
 
@@ -131,7 +135,11 @@ export function RegisterPage() {
       await registerUser(values.email, values.full_name, values.password)
       navigate('/dashboard')
     } catch (err) {
-      setServerError(err instanceof ApiError ? err.message : 'Unable to register')
+      setServerError(
+        err instanceof ApiError
+          ? err.message
+          : 'Cannot reach backend API. Make sure the backend server is running on port 8000.'
+      )
     }
   }
 
