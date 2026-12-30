@@ -30,22 +30,71 @@ export interface Project {
   owner_id: string
   name: string
   description: string | null
+  category: string | null
+  tags: string[]
   metadata_json: Record<string, unknown>
   created_at: string
   updated_at: string
 }
 
-export type QueryStatus = 'pending' | 'processing' | 'awaiting_agents' | 'completed' | 'failed'
+export type QueryStatus =
+  | 'submitted'
+  | 'pending'
+  | 'processing'
+  | 'awaiting_agents'
+  | 'under_review'
+  | 'completed'
+  | 'failed'
+
+export interface SuppliedSourceItem {
+  url: string
+  canonical_url: string
+  domain: string | null
+  retrieved: boolean
+  verification_status: string
+}
+
+export interface VerificationConfig {
+  priority: 'Low' | 'Normal' | 'High'
+  research_depth: 'Standard' | 'Detailed' | 'Comprehensive'
+  preferred_evidence_type:
+    | 'Academic'
+    | 'Government'
+    | 'Primary Sources'
+    | 'Reputable Publications'
+    | 'All Sources'
+  background_context: string | null
+}
 
 export interface QueryItem {
   id: string
-  project_id: string
+  project_id: string | null
   user_id: string
   query_text: string
+  verification_category: string
+  verification_config: Partial<VerificationConfig>
+  supplied_sources: SuppliedSourceItem[]
   status: QueryStatus
   metadata_json: Record<string, unknown>
   created_at: string
   updated_at: string
+}
+
+export interface QueryCreatePayload {
+  project_id: string | null
+  query_text: string
+  verification_category: string
+  priority: 'Low' | 'Normal' | 'High'
+  research_depth: 'Standard' | 'Detailed' | 'Comprehensive'
+  preferred_evidence_type:
+    | 'Academic'
+    | 'Government'
+    | 'Primary Sources'
+    | 'Reputable Publications'
+    | 'All Sources'
+  background_context?: string
+  source_urls: string[]
+  idempotency_key: string
 }
 
 export interface QueryStatusResponse {
@@ -207,9 +256,17 @@ export interface AuditLogItem {
   created_at: string
 }
 
+export interface AgentRoleStatus {
+  role: string
+  label: string
+  status: 'connected' | 'not_connected' | 'error'
+  detail: string
+}
+
 export interface AgentHealthStatus {
   configured: boolean
   registered_roles: string[]
   missing_roles: string[]
+  agents: AgentRoleStatus[]
   message: string
 }
