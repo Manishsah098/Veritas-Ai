@@ -195,8 +195,8 @@ export function LoginPage() {
             <input
               type="email"
               {...register('email')}
-              className="veritas-input pl-9"
-              placeholder="researcher@veritas.ai"
+              className="veritas-input pl-10"
+              placeholder="name@example.com"
               autoComplete="email"
             />
           </div>
@@ -214,7 +214,7 @@ export function LoginPage() {
             <input
               type={showPassword ? 'text' : 'password'}
               {...register('password')}
-              className="veritas-input pl-9 pr-10"
+              className="veritas-input pl-10 pr-10"
               placeholder="Enter your password"
               autoComplete="current-password"
             />
@@ -300,8 +300,8 @@ export function RegisterPage() {
               <input
                 type="text"
                 {...register('first_name')}
-                className="veritas-input pl-9"
-                placeholder="Manish"
+                className="veritas-input pl-10"
+                placeholder="First name"
                 autoComplete="given-name"
               />
             </div>
@@ -316,8 +316,8 @@ export function RegisterPage() {
               <input
                 type="text"
                 {...register('last_name')}
-                className="veritas-input pl-9"
-                placeholder="Kumar Sah"
+                className="veritas-input pl-10"
+                placeholder="Last name"
                 autoComplete="family-name"
               />
             </div>
@@ -348,8 +348,8 @@ export function RegisterPage() {
               <input
                 type="tel"
                 {...register('phone_number')}
-                className="veritas-input pl-9"
-                placeholder="98765 43210"
+                className="veritas-input pl-10"
+                placeholder="Phone number"
                 autoComplete="tel-national"
               />
             </div>
@@ -367,8 +367,8 @@ export function RegisterPage() {
             <input
               type="email"
               {...register('email')}
-              className="veritas-input pl-9"
-              placeholder="researcher@veritas.ai"
+              className="veritas-input pl-10"
+              placeholder="name@example.com"
               autoComplete="email"
             />
           </div>
@@ -383,7 +383,7 @@ export function RegisterPage() {
             <input
               type={showPassword ? 'text' : 'password'}
               {...register('password')}
-              className="veritas-input pl-9 pr-10"
+              className="veritas-input pl-10 pr-10"
               placeholder="Minimum 8 characters"
               autoComplete="new-password"
             />
@@ -422,7 +422,7 @@ export function RegisterPage() {
             <input
               type={showConfirm ? 'text' : 'password'}
               {...register('confirm_password')}
-              className="veritas-input pl-9 pr-10"
+              className="veritas-input pl-10 pr-10"
               placeholder="Re-enter your password"
               autoComplete="new-password"
             />
@@ -493,8 +493,8 @@ export function ForgotPasswordPage() {
               <input
                 type="email"
                 {...register('email')}
-                className="veritas-input pl-9"
-                placeholder="researcher@veritas.ai"
+                className="veritas-input pl-10"
+                placeholder="name@example.com"
               />
             </div>
             {errors.email && <p className="mt-1 text-xs text-rose-600">{errors.email.message}</p>}
