@@ -1,3 +1,4 @@
+from typing import Optional
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, Query as QueryParam, Request, status
@@ -29,10 +30,14 @@ async def create_project(
 async def list_projects(
     page: int = QueryParam(1, ge=1),
     page_size: int = QueryParam(20, ge=1, le=100),
+    search: Optional[str] = None,
+    category: Optional[str] = None,
     current_user: User = Depends(get_current_user),
     db: AsyncSession = Depends(get_db),
 ) -> PaginatedResponse[ProjectResponse]:
-    return await ProjectService(db).list_projects(current_user, page, page_size)
+    return await ProjectService(db).list_projects(
+        current_user, page, page_size, search=search, category=category
+    )
 
 
 @router.get("/{project_id}", response_model=ProjectResponse)
