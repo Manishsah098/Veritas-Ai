@@ -112,18 +112,18 @@ function AuthShell({
   )
 }
 
-function PasswordInput({
-  show,
-  onToggle,
-  ...props
-}: React.InputHTMLAttributes<HTMLInputElement> & {
-  show: boolean
-  onToggle: () => void
-}) {
+const PasswordInput = React.forwardRef<
+  HTMLInputElement,
+  React.InputHTMLAttributes<HTMLInputElement> & {
+    show: boolean
+    onToggle: () => void
+  }
+>(({ show, onToggle, ...props }, ref) => {
   return (
     <div className="relative">
       <input
         {...props}
+        ref={ref}
         type={show ? 'text' : 'password'}
         className="veritas-input pr-10"
       />
@@ -137,7 +137,8 @@ function PasswordInput({
       </button>
     </div>
   )
-}
+})
+PasswordInput.displayName = 'PasswordInput'
 
 export function LoginPage() {
   const { login } = useAuth()

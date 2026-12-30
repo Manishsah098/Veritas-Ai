@@ -104,6 +104,15 @@
   color: #f1f5f9;
 }
 
+.veritas-input:-webkit-autofill,
+.veritas-input:-webkit-autofill:hover,
+.veritas-input:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px #070c1a inset !important;
+  -webkit-text-fill-color: #f1f5f9 !important;
+  caret-color: #f1f5f9;
+  border-color: rgba(96, 165, 250, 0.45);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
