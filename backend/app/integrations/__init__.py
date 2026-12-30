@@ -1,0 +1,1 @@
+"""External agent integration contracts."""
