@@ -1,7 +1,7 @@
 from typing import Optional
 from uuid import UUID
 
-from fastapi import APIRouter, Depends, Query as QueryParam, Request, status
+from fastapi import APIRouter, Depends, Header, Query as QueryParam, Request, status
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.api.deps import get_current_user
@@ -24,11 +24,17 @@ router = APIRouter(prefix="/queries", tags=["Queries"])
 async def submit_query(
     payload: QueryCreate,
     request: Request,
+    idempotency_key: Optional[str] = Header(None, alias="Idempotency-Key"),
     current_user: User = Depends(get_current_user),
     db: AsyncSession = Depends(get_db),
 ) -> QueryResponse:
     ip = request.client.host if request.client else None
-    query = await QueryService(db).submit_query(current_user, payload, ip_address=ip)
+    query = await QueryService(db).submit_query(
+        current_user,
+        payload,
+        ip_address=ip,
+        header_idempotency_key=idempotency_key,
+    )
     return QueryResponse.model_validate(query)
 
 
