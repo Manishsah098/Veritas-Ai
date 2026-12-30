@@ -1,6 +1,8 @@
+import os
 import uuid
 from datetime import datetime, timezone
 from typing import Any, AsyncGenerator, Optional
+from urllib.parse import parse_qsl, urlencode, urlparse, urlunparse
 
 from pgvector.sqlalchemy import Vector
 from sqlalchemy import JSON, DateTime, String, TypeDecorator
@@ -12,6 +14,7 @@ from sqlalchemy.ext.asyncio import (
     create_async_engine,
 )
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
+from sqlalchemy.pool import NullPool
 
 from app.core.config import get_settings
 
@@ -104,11 +107,37 @@ class SoftDeleteMixin:
 
 
 def build_engine(database_url: Optional[str] = None) -> AsyncEngine:
-    """Build an async SQLAlchemy engine with dialect-appropriate pooling."""
+    """Build an async SQLAlchemy engine with dialect- and serverless-safe pooling."""
     settings = get_settings()
     url = database_url or settings.DATABASE_URL
     if url.startswith("sqlite"):
         return create_async_engine(url, echo=settings.DEBUG, future=True)
+
+    # Translate libpq-style query params (e.g. Neon/Supabase ?sslmode=require) for asyncpg
+    connect_args: dict[str, Any] = {}
+    parsed = urlparse(url)
+    if parsed.query:
+        params = parse_qsl(parsed.query, keep_blank_values=True)
+        filtered = []
+        for k, v in params:
+            if k.lower() == "sslmode":
+                if v.lower() in {"require", "verify-ca", "verify-full"}:
+                    connect_args["ssl"] = "require"
+            elif k.lower() == "channel_binding":
+                continue
+            else:
+                filtered.append((k, v))
+        url = urlunparse(parsed._replace(query=urlencode(filtered)))
+
+    if os.environ.get("VERCEL"):
+        return create_async_engine(
+            url,
+            echo=settings.DEBUG,
+            future=True,
+            poolclass=NullPool,
+            connect_args=connect_args,
+        )
+
     return create_async_engine(
         url,
         echo=settings.DEBUG,
@@ -116,6 +145,7 @@ def build_engine(database_url: Optional[str] = None) -> AsyncEngine:
         pool_size=settings.DATABASE_POOL_SIZE,
         max_overflow=settings.DATABASE_MAX_OVERFLOW,
         pool_pre_ping=True,
+        connect_args=connect_args,
     )
 
 
