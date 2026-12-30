@@ -22,6 +22,15 @@ class QueryRepository:
         result = await self.db.execute(stmt)
         return result.scalar_one_or_none()
 
+    async def get_by_idempotency_key(self, user_id: UUID, idempotency_key: str) -> Optional[Query]:
+        stmt = select(Query).where(
+            Query.user_id == user_id,
+            Query.idempotency_key == idempotency_key,
+            Query.deleted_at.is_(None),
+        )
+        result = await self.db.execute(stmt)
+        return result.scalar_one_or_none()
+
     async def list_by_user(
         self,
         user_id: UUID,
@@ -30,12 +39,15 @@ class QueryRepository:
         project_id: Optional[UUID] = None,
         status: Optional[QueryStatus] = None,
         search: Optional[str] = None,
+        category: Optional[str] = None,
     ) -> Tuple[Sequence[Query], int]:
         base = select(Query).where(Query.user_id == user_id, Query.deleted_at.is_(None))
         if project_id is not None:
             base = base.where(Query.project_id == project_id)
         if status is not None:
             base = base.where(Query.status == status)
+        if category:
+            base = base.where(Query.verification_category == category)
         if search:
             base = base.where(Query.query_text.ilike(f"%{search}%"))
 
