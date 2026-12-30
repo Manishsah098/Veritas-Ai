@@ -36,29 +36,29 @@ function AuthShell({
   children: React.ReactNode
 }) {
   return (
-    <div className="relative flex min-h-screen bg-obsidian-950 text-slate-100">
+    <div className="relative flex min-h-screen bg-[#f6f8fc] text-slate-900">
       <div
         aria-hidden="true"
         className="pointer-events-none fixed inset-0 bg-veritas-grid opacity-45"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none fixed -left-32 top-0 h-[500px] w-[500px] rounded-full bg-blue-600/15 blur-[120px]"
+        className="pointer-events-none fixed -left-32 top-0 h-[500px] w-[500px] rounded-full bg-blue-50 blur-[120px]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none fixed -right-32 bottom-0 h-[500px] w-[500px] rounded-full bg-violet-600/15 blur-[120px]"
+        className="pointer-events-none fixed -right-32 bottom-0 h-[500px] w-[500px] rounded-full bg-violet-200/25 blur-[120px]"
       />
 
       {/* Left Brand & 3D Showcase Column (Desktop) */}
-      <div className="relative hidden flex-1 flex-col justify-between border-r border-slate-800/70 bg-obsidian-900/45 p-10 lg:flex">
+      <div className="relative hidden flex-1 flex-col justify-between border-r border-slate-200 bg-white/75 p-10 lg:flex">
         <div className="flex items-center justify-between">
           <Link to="/" aria-label="Back to home">
             <VeritasLogo />
           </Link>
           <Link
             to="/"
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-400 transition-colors hover:text-white"
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 transition-colors hover:text-slate-900"
           >
             <ArrowLeft className="h-3.5 w-3.5" /> Back to website
           </Link>
@@ -67,10 +67,10 @@ function AuthShell({
         <div className="my-auto py-8">
           <HeroVerification3D compact />
           <div className="mx-auto mt-6 max-w-md text-center">
-            <h2 className="text-xl font-semibold text-white">
+            <h2 className="text-xl font-semibold text-slate-900">
               Evidence-driven consensus, engineered for accountability.
             </h2>
-            <p className="mt-2 text-xs leading-relaxed text-slate-400">
+            <p className="mt-2 text-xs leading-relaxed text-slate-500">
               Protected by Argon2id password hashing, rotating JWT refresh tokens, and immutable
               security audit trails.
             </p>
@@ -79,11 +79,11 @@ function AuthShell({
 
         <div className="flex items-center justify-center gap-6 text-xs text-slate-500">
           <span className="inline-flex items-center gap-1.5">
-            <ShieldCheck className="h-3.5 w-3.5 text-blue-400" />
+            <ShieldCheck className="h-3.5 w-3.5 text-blue-600" />
             Argon2id Security
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <Lock className="h-3.5 w-3.5 text-violet-400" />
+            <Lock className="h-3.5 w-3.5 text-violet-600" />
             Refresh-Token Rotation
           </span>
         </div>
@@ -102,8 +102,8 @@ function AuthShell({
           </Link>
 
           <div className="glass-surface rounded-3xl p-7 sm:p-8">
-            <h1 className="text-2xl font-semibold tracking-tight text-white">{title}</h1>
-            <p className="mt-1.5 text-sm text-slate-400">{subtitle}</p>
+            <h1 className="text-2xl font-semibold tracking-tight text-slate-900">{title}</h1>
+            <p className="mt-1.5 text-sm text-slate-500">{subtitle}</p>
             <div className="mt-6">{children}</div>
           </div>
         </motion.div>
@@ -131,7 +131,7 @@ const PasswordInput = React.forwardRef<
         type="button"
         onClick={onToggle}
         aria-label={show ? 'Hide password' : 'Show password'}
-        className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 transition-colors hover:text-slate-200"
+        className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 transition-colors hover:text-slate-800"
       >
         {show ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
       </button>
@@ -170,7 +170,7 @@ export function LoginPage() {
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
         {serverError && <ErrorState message={serverError} />}
         <div>
-          <label className="mb-1.5 block text-xs font-medium text-slate-300">Email</label>
+          <label className="mb-1.5 block text-xs font-medium text-slate-700">Email</label>
           <input
             type="email"
             {...register('email')}
@@ -178,12 +178,12 @@ export function LoginPage() {
             placeholder="researcher@veritas.ai"
             autoComplete="email"
           />
-          {errors.email && <p className="mt-1 text-xs text-rose-400">{errors.email.message}</p>}
+          {errors.email && <p className="mt-1 text-xs text-rose-600">{errors.email.message}</p>}
         </div>
         <div>
           <div className="mb-1.5 flex items-center justify-between">
-            <label className="text-xs font-medium text-slate-300">Password</label>
-            <Link to="/forgot-password" className="text-xs text-blue-400 hover:text-blue-300">
+            <label className="text-xs font-medium text-slate-700">Password</label>
+            <Link to="/forgot-password" className="text-xs text-blue-600 hover:text-blue-600">
               Forgot password?
             </Link>
           </div>
@@ -199,22 +199,22 @@ export function LoginPage() {
               type="button"
               onClick={() => setShowPassword((v) => !v)}
               aria-label={showPassword ? 'Hide password' : 'Show password'}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 transition-colors hover:text-slate-200"
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 transition-colors hover:text-slate-800"
             >
               {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
             </button>
           </div>
           {errors.password && (
-            <p className="mt-1 text-xs text-rose-400">{errors.password.message}</p>
+            <p className="mt-1 text-xs text-rose-600">{errors.password.message}</p>
           )}
         </div>
         <Button type="submit" disabled={isSubmitting} className="mt-2 w-full py-2.5">
           {isSubmitting ? 'Signing in...' : 'Sign In'}
         </Button>
       </form>
-      <p className="mt-6 text-center text-xs text-slate-400">
+      <p className="mt-6 text-center text-xs text-slate-500">
         No account yet?{' '}
-        <Link to="/register" className="font-medium text-blue-400 hover:text-blue-300">
+        <Link to="/register" className="font-medium text-blue-600 hover:text-blue-600">
           Create one
         </Link>
       </p>
@@ -252,7 +252,7 @@ export function RegisterPage() {
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
         {serverError && <ErrorState message={serverError} />}
         <div>
-          <label className="mb-1.5 block text-xs font-medium text-slate-300">Full Name</label>
+          <label className="mb-1.5 block text-xs font-medium text-slate-700">Full Name</label>
           <input
             type="text"
             {...register('full_name')}
@@ -261,11 +261,11 @@ export function RegisterPage() {
             autoComplete="name"
           />
           {errors.full_name && (
-            <p className="mt-1 text-xs text-rose-400">{errors.full_name.message}</p>
+            <p className="mt-1 text-xs text-rose-600">{errors.full_name.message}</p>
           )}
         </div>
         <div>
-          <label className="mb-1.5 block text-xs font-medium text-slate-300">Email</label>
+          <label className="mb-1.5 block text-xs font-medium text-slate-700">Email</label>
           <input
             type="email"
             {...register('email')}
@@ -273,10 +273,10 @@ export function RegisterPage() {
             placeholder="researcher@veritas.ai"
             autoComplete="email"
           />
-          {errors.email && <p className="mt-1 text-xs text-rose-400">{errors.email.message}</p>}
+          {errors.email && <p className="mt-1 text-xs text-rose-600">{errors.email.message}</p>}
         </div>
         <div>
-          <label className="mb-1.5 block text-xs font-medium text-slate-300">Password</label>
+          <label className="mb-1.5 block text-xs font-medium text-slate-700">Password</label>
           <div className="relative">
             <input
               type={showPassword ? 'text' : 'password'}
@@ -289,22 +289,22 @@ export function RegisterPage() {
               type="button"
               onClick={() => setShowPassword((v) => !v)}
               aria-label={showPassword ? 'Hide password' : 'Show password'}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 transition-colors hover:text-slate-200"
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 transition-colors hover:text-slate-800"
             >
               {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
             </button>
           </div>
           {errors.password && (
-            <p className="mt-1 text-xs text-rose-400">{errors.password.message}</p>
+            <p className="mt-1 text-xs text-rose-600">{errors.password.message}</p>
           )}
         </div>
         <Button type="submit" disabled={isSubmitting} className="mt-2 w-full py-2.5">
           {isSubmitting ? 'Creating account...' : 'Create Account'}
         </Button>
       </form>
-      <p className="mt-6 text-center text-xs text-slate-400">
+      <p className="mt-6 text-center text-xs text-slate-500">
         Already registered?{' '}
-        <Link to="/login" className="font-medium text-blue-400 hover:text-blue-300">
+        <Link to="/login" className="font-medium text-blue-600 hover:text-blue-600">
           Sign in
         </Link>
       </p>
@@ -327,33 +327,33 @@ export function ForgotPasswordPage() {
     >
       {submitted ? (
         <div className="space-y-4">
-          <div className="flex items-start gap-3 rounded-xl border border-emerald-400/30 bg-emerald-950/30 p-4 text-sm text-emerald-200">
-            <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-400" />
+          <div className="flex items-start gap-3 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-800">
+            <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" />
             <p className="leading-relaxed">
               If an account exists for that email, contact your system administrator or rotate your
               password from Settings while signed in.
             </p>
           </div>
-          <Link to="/login" className="block text-center text-xs font-medium text-blue-400 hover:text-blue-300">
+          <Link to="/login" className="block text-center text-xs font-medium text-blue-600 hover:text-blue-600">
             Back to Sign In
           </Link>
         </div>
       ) : (
         <form onSubmit={handleSubmit(() => setSubmitted(true))} className="space-y-4">
           <div>
-            <label className="mb-1.5 block text-xs font-medium text-slate-300">Email</label>
+            <label className="mb-1.5 block text-xs font-medium text-slate-700">Email</label>
             <input
               type="email"
               {...register('email')}
               className="veritas-input"
               placeholder="researcher@veritas.ai"
             />
-            {errors.email && <p className="mt-1 text-xs text-rose-400">{errors.email.message}</p>}
+            {errors.email && <p className="mt-1 text-xs text-rose-600">{errors.email.message}</p>}
           </div>
           <Button type="submit" className="w-full py-2.5">
             Continue
           </Button>
-          <Link to="/login" className="block text-center text-xs text-slate-400 hover:text-white">
+          <Link to="/login" className="block text-center text-xs text-slate-500 hover:text-slate-900">
             Back to Sign In
           </Link>
         </form>

@@ -12,7 +12,7 @@ export function Card({
   return (
     <div
       className={clsx(
-        'glass-surface rounded-2xl p-5 transition-colors duration-200',
+        'glass-surface rounded-2xl p-5 transition-all duration-200',
         className
       )}
     >
@@ -29,7 +29,7 @@ export function TiltCard3D({
   className?: string
 }) {
   const [transform, setTransform] = useState('rotateX(0deg) rotateY(0deg)')
-  const [glow, setGlow] = useState({ x: 50, y: 50, active: false })
+  const [glow, setGlow] = useState({ x: 50, y: 50 })
 
   const handleMove = (e: React.MouseEvent<HTMLDivElement>) => {
     const rect = e.currentTarget.getBoundingClientRect()
@@ -38,12 +38,11 @@ export function TiltCard3D({
     const rx = (0.5 - py) * 7
     const ry = (px - 0.5) * 7
     setTransform(`rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateZ(6px)`)
-    setGlow({ x: px * 100, y: py * 100, active: true })
+    setGlow({ x: px * 100, y: py * 100 })
   }
 
   const handleLeave = () => {
     setTransform('rotateX(0deg) rotateY(0deg) translateZ(0px)')
-    setGlow((g) => ({ ...g, active: false }))
   }
 
   return (
@@ -53,7 +52,7 @@ export function TiltCard3D({
         onMouseLeave={handleLeave}
         style={{ transform }}
         className={clsx(
-          'glass-surface preserve-3d group relative overflow-hidden rounded-2xl p-6 transition-transform duration-200 ease-out hover:border-blue-400/35',
+          'glass-surface preserve-3d group relative overflow-hidden rounded-2xl p-6 transition-transform duration-200 ease-out hover:border-blue-300',
           className
         )}
       >
@@ -61,7 +60,7 @@ export function TiltCard3D({
           aria-hidden="true"
           className="pointer-events-none absolute -inset-px rounded-2xl opacity-0 transition-opacity duration-300 group-hover:opacity-100"
           style={{
-            background: `radial-gradient(280px circle at ${glow.x}% ${glow.y}%, rgba(99, 102, 241, 0.16), transparent 65%)`,
+            background: `radial-gradient(280px circle at ${glow.x}% ${glow.y}%, rgba(59, 130, 246, 0.1), transparent 65%)`,
           }}
         />
         <div className="relative z-10">{children}</div>
@@ -80,17 +79,17 @@ export function Button({
 }) {
   const styles = {
     primary:
-      'bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 hover:from-blue-500 hover:via-indigo-500 hover:to-violet-500 text-white shadow-[0_6px_24px_-8px_rgba(79,70,229,0.75),inset_0_1px_0_rgba(255,255,255,0.22)] border border-indigo-400/30 disabled:opacity-45 disabled:cursor-not-allowed',
+      'bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 hover:from-blue-500 hover:via-indigo-500 hover:to-violet-500 text-white shadow-[0_6px_20px_-6px_rgba(79,70,229,0.5),inset_0_1px_0_rgba(255,255,255,0.22)] border border-indigo-500/20 disabled:opacity-45 disabled:cursor-not-allowed',
     secondary:
-      'bg-slate-900/75 hover:bg-slate-800/85 text-slate-100 border border-slate-700/80 hover:border-slate-500/80 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] disabled:opacity-45 disabled:cursor-not-allowed',
-    ghost: 'hover:bg-slate-800/60 text-slate-300 hover:text-white disabled:opacity-45',
+      'bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 hover:border-slate-400 shadow-sm disabled:opacity-45 disabled:cursor-not-allowed',
+    ghost: 'hover:bg-slate-100 text-slate-600 hover:text-slate-900 disabled:opacity-45',
     danger:
-      'bg-rose-600/20 hover:bg-rose-600/35 text-rose-200 border border-rose-500/40 disabled:opacity-45',
+      'bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 disabled:opacity-45',
   }
   return (
     <button
       className={clsx(
-        'inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-blue-500/40 active:scale-[0.98]',
+        'inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-blue-500/30 active:scale-[0.98]',
         styles[variant],
         className
       )}
@@ -103,32 +102,32 @@ export function Button({
 
 export function StatusBadge({ status }: { status: string }) {
   const palette: Record<string, string> = {
-    Supported: 'bg-emerald-500/15 text-emerald-300 border-emerald-400/30',
-    verified: 'bg-emerald-500/15 text-emerald-300 border-emerald-400/30',
-    supporting: 'bg-emerald-500/15 text-emerald-300 border-emerald-400/30',
-    completed: 'bg-emerald-500/15 text-emerald-300 border-emerald-400/30',
-    Refuted: 'bg-rose-500/15 text-rose-300 border-rose-400/30',
-    Contradicted: 'bg-rose-500/15 text-rose-300 border-rose-400/30',
-    contradicting: 'bg-rose-500/15 text-rose-300 border-rose-400/30',
-    rejected: 'bg-rose-500/15 text-rose-300 border-rose-400/30',
-    failed: 'bg-rose-500/15 text-rose-300 border-rose-400/30',
-    'Partially Supported': 'bg-amber-500/15 text-amber-300 border-amber-400/30',
-    disputed: 'bg-amber-500/15 text-amber-300 border-amber-400/30',
-    under_review: 'bg-amber-500/15 text-amber-300 border-amber-400/30',
-    awaiting_agents: 'bg-violet-500/15 text-violet-300 border-violet-400/30',
-    submitted: 'bg-blue-500/15 text-blue-300 border-blue-400/30',
-    processing: 'bg-sky-500/15 text-sky-300 border-sky-400/30',
-    Pending: 'bg-slate-500/15 text-slate-300 border-slate-500/30',
-    pending: 'bg-slate-500/15 text-slate-300 border-slate-500/30',
-    Inconclusive: 'bg-slate-500/15 text-slate-300 border-slate-500/30',
-    unverified: 'bg-slate-500/15 text-slate-300 border-slate-500/30',
-    neutral: 'bg-slate-500/15 text-slate-300 border-slate-500/30',
+    Supported: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+    verified: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+    supporting: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+    completed: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+    Refuted: 'bg-rose-50 text-rose-700 border-rose-200',
+    Contradicted: 'bg-rose-50 text-rose-700 border-rose-200',
+    contradicting: 'bg-rose-50 text-rose-700 border-rose-200',
+    rejected: 'bg-rose-50 text-rose-700 border-rose-200',
+    failed: 'bg-rose-50 text-rose-700 border-rose-200',
+    'Partially Supported': 'bg-amber-50 text-amber-700 border-amber-200',
+    disputed: 'bg-amber-50 text-amber-700 border-amber-200',
+    under_review: 'bg-amber-50 text-amber-700 border-amber-200',
+    awaiting_agents: 'bg-violet-50 text-violet-700 border-violet-200',
+    submitted: 'bg-blue-50 text-blue-700 border-blue-200',
+    processing: 'bg-sky-50 text-sky-700 border-sky-200',
+    Pending: 'bg-slate-100 text-slate-700 border-slate-200',
+    pending: 'bg-slate-100 text-slate-700 border-slate-200',
+    Inconclusive: 'bg-slate-100 text-slate-700 border-slate-200',
+    unverified: 'bg-slate-100 text-slate-700 border-slate-200',
+    neutral: 'bg-slate-100 text-slate-700 border-slate-200',
   }
   return (
     <span
       className={clsx(
         'inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11px] font-medium tracking-wide capitalize',
-        palette[status] || 'bg-slate-500/15 text-slate-300 border-slate-500/30'
+        palette[status] || 'bg-slate-100 text-slate-700 border-slate-200'
       )}
     >
       <span className="h-1.5 w-1.5 rounded-full bg-current opacity-85" />
@@ -172,14 +171,14 @@ export function AgentDisconnectedBanner({
   const list = agents && agents.length > 0 ? agents : defaultAgents
 
   const badgeStyle = {
-    connected: 'bg-emerald-500/15 text-emerald-300 border-emerald-400/30',
-    not_connected: 'bg-violet-500/15 text-violet-300 border-violet-400/30',
-    error: 'bg-rose-500/15 text-rose-300 border-rose-400/30',
+    connected: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+    not_connected: 'bg-violet-50 text-violet-700 border-violet-200',
+    error: 'bg-rose-50 text-rose-700 border-rose-200',
   }
   const dotStyle = {
-    connected: 'bg-emerald-400',
-    not_connected: 'bg-violet-400',
-    error: 'bg-rose-400',
+    connected: 'bg-emerald-500',
+    not_connected: 'bg-violet-500',
+    error: 'bg-rose-500',
   }
   const badgeLabel = {
     connected: 'Connected',
@@ -188,27 +187,27 @@ export function AgentDisconnectedBanner({
   }
 
   return (
-    <div className="relative overflow-hidden rounded-2xl border border-violet-400/25 bg-gradient-to-br from-violet-950/45 via-obsidian-850/80 to-indigo-950/35 p-4 backdrop-blur-xl">
+    <div className="relative overflow-hidden rounded-2xl border border-violet-200 bg-gradient-to-br from-violet-50/90 via-white/95 to-indigo-50/80 p-4 shadow-sm backdrop-blur-xl">
       <div className="flex items-start gap-3">
-        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-violet-400/30 bg-violet-500/15 text-violet-300">
-          <PlugZap className="h-4.5 w-4.5" />
+        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-violet-200 bg-violet-100/80 text-violet-700">
+          <PlugZap className="h-4 w-4" />
         </div>
         <div className="min-w-0 flex-1">
-          <p className="text-sm font-semibold text-violet-100">
+          <p className="text-sm font-semibold text-violet-950">
             External Agent Service Not Connected
           </p>
-          <p className="mt-0.5 text-xs leading-relaxed text-slate-300/85">
+          <p className="mt-0.5 text-xs leading-relaxed text-slate-600">
             Queries are validated and persisted with full configuration, source provenance, and
             audit trails. Autonomous verification awaits external registration for:{' '}
-            <span className="font-mono text-violet-200">{missingRoles.join(', ')}</span>.
+            <span className="font-mono font-medium text-violet-800">{missingRoles.join(', ')}</span>.
           </p>
           <div className="mt-3 grid gap-2.5 sm:grid-cols-3">
             {list.map((agent) => (
               <div
                 key={agent.role}
-                className="flex items-center justify-between gap-2 rounded-xl border border-slate-700/60 bg-obsidian-950/65 px-3 py-2"
+                className="flex items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 shadow-sm"
               >
-                <span className="truncate text-xs font-medium text-slate-200">{agent.label}</span>
+                <span className="truncate text-xs font-medium text-slate-800">{agent.label}</span>
                 <span
                   className={clsx(
                     'inline-flex shrink-0 items-center gap-1.5 rounded-full border px-2 py-0.5 text-[10px] font-medium',
@@ -229,8 +228,8 @@ export function AgentDisconnectedBanner({
 
 export function LoadingState({ label = 'Loading...' }: { label?: string }) {
   return (
-    <div className="flex items-center justify-center gap-2.5 py-16 text-sm text-slate-400">
-      <Loader2 className="h-4 w-4 animate-spin text-blue-400" />
+    <div className="flex items-center justify-center gap-2.5 py-16 text-sm text-slate-500">
+      <Loader2 className="h-4 w-4 animate-spin text-blue-600" />
       <span>{label}</span>
     </div>
   )
@@ -238,8 +237,8 @@ export function LoadingState({ label = 'Loading...' }: { label?: string }) {
 
 export function ErrorState({ message }: { message: string }) {
   return (
-    <div className="flex items-center gap-3 rounded-xl border border-rose-500/35 bg-rose-950/35 p-4 text-sm text-rose-200 backdrop-blur-md">
-      <AlertTriangle className="h-5 w-5 shrink-0 text-rose-400" />
+    <div className="flex items-center gap-3 rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-800">
+      <AlertTriangle className="h-5 w-5 shrink-0 text-rose-600" />
       <span>{message}</span>
     </div>
   )
@@ -255,9 +254,9 @@ export function EmptyState({
   action?: React.ReactNode
 }) {
   return (
-    <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-slate-700/80 bg-obsidian-900/45 px-6 py-12 text-center">
-      <p className="text-sm font-medium text-slate-200">{title}</p>
-      <p className="mt-1.5 max-w-md text-xs leading-relaxed text-slate-400">{description}</p>
+    <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-slate-300 bg-slate-50/70 px-6 py-12 text-center">
+      <p className="text-sm font-medium text-slate-800">{title}</p>
+      <p className="mt-1.5 max-w-md text-xs leading-relaxed text-slate-500">{description}</p>
       {action && <div className="mt-5">{action}</div>}
     </div>
   )

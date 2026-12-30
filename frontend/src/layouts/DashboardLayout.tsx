@@ -51,26 +51,26 @@ export function DashboardLayout() {
     .toUpperCase()
 
   return (
-    <div className="relative flex min-h-screen bg-obsidian-950 text-slate-100">
+    <div className="relative flex min-h-screen bg-[#f6f8fc] text-slate-900">
       <div
         aria-hidden="true"
-        className="pointer-events-none fixed inset-0 bg-veritas-grid opacity-35"
+        className="pointer-events-none fixed inset-0 bg-veritas-grid opacity-55"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none fixed right-0 top-0 h-[420px] w-[620px] rounded-full bg-indigo-600/10 blur-[120px]"
+        className="pointer-events-none fixed right-0 top-0 h-[420px] w-[620px] rounded-full bg-blue-400/10 blur-[120px]"
       />
 
       {/* Desktop Collapsible Sidebar */}
       <aside
         className={clsx(
-          'relative z-20 hidden flex-col border-r border-slate-800/80 bg-obsidian-900/80 backdrop-blur-xl transition-all duration-200 md:flex',
+          'relative z-20 hidden flex-col border-r border-slate-200/90 bg-white/85 backdrop-blur-xl transition-all duration-200 md:flex',
           collapsed ? 'w-[76px]' : 'w-64'
         )}
       >
         <div
           className={clsx(
-            'flex h-16 items-center border-b border-slate-800/80',
+            'flex h-16 items-center border-b border-slate-200/80',
             collapsed ? 'justify-center px-2' : 'justify-between px-5'
           )}
         >
@@ -82,7 +82,7 @@ export function DashboardLayout() {
               type="button"
               onClick={() => setCollapsed(true)}
               title="Collapse sidebar"
-              className="rounded-lg p-1.5 text-slate-400 transition-colors hover:bg-white/5 hover:text-white"
+              className="rounded-lg p-1.5 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-700"
             >
               <PanelLeftClose className="h-4 w-4" />
             </button>
@@ -95,7 +95,7 @@ export function DashboardLayout() {
               type="button"
               onClick={() => setCollapsed(false)}
               title="Expand sidebar"
-              className="rounded-lg p-1.5 text-slate-400 transition-colors hover:bg-white/5 hover:text-white"
+              className="rounded-lg p-1.5 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-700"
             >
               <PanelLeftOpen className="h-4 w-4" />
             </button>
@@ -115,8 +115,8 @@ export function DashboardLayout() {
                     'flex items-center rounded-xl text-sm font-medium transition-all duration-150',
                     collapsed ? 'justify-center px-2 py-2.5' : 'gap-3 px-3.5 py-2.5',
                     isActive
-                      ? 'border border-blue-400/25 bg-gradient-to-r from-blue-600/20 to-indigo-600/15 text-blue-200 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]'
-                      : 'border border-transparent text-slate-400 hover:bg-white/5 hover:text-slate-100'
+                      ? 'border border-blue-200 bg-gradient-to-r from-blue-50 to-indigo-50 text-blue-700 shadow-sm'
+                      : 'border border-transparent text-slate-600 hover:bg-slate-100/80 hover:text-slate-900'
                   )
                 }
               >
@@ -127,21 +127,21 @@ export function DashboardLayout() {
           })}
         </nav>
 
-        <div className="space-y-3 border-t border-slate-800/80 p-3">
+        <div className="space-y-3 border-t border-slate-200/80 p-3">
           {!collapsed && (
-            <div className="rounded-xl border border-slate-800/90 bg-obsidian-950/70 px-3 py-2.5 text-xs">
+            <div className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-xs">
               <div className="flex items-center justify-between">
-                <span className="text-slate-400">Agent Bus</span>
+                <span className="text-slate-500">Agent Bus</span>
                 <span
                   className={clsx(
                     'inline-flex items-center gap-1.5 font-medium',
-                    agentStatus?.configured ? 'text-emerald-400' : 'text-violet-300'
+                    agentStatus?.configured ? 'text-emerald-600' : 'text-violet-700'
                   )}
                 >
                   <span
                     className={clsx(
                       'h-2 w-2 rounded-full',
-                      agentStatus?.configured ? 'bg-emerald-400' : 'bg-violet-400 animate-pulse'
+                      agentStatus?.configured ? 'bg-emerald-500' : 'bg-violet-500 animate-pulse'
                     )}
                   />
                   {agentStatus?.configured ? 'Connected' : 'Not Connected'}
@@ -157,12 +157,12 @@ export function DashboardLayout() {
             )}
           >
             <div className={clsx('flex min-w-0 items-center gap-2.5', collapsed && 'justify-center')}>
-              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-blue-400/30 bg-gradient-to-br from-blue-600/30 to-violet-600/30 text-xs font-semibold text-blue-100">
+              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-blue-200 bg-gradient-to-br from-blue-100 to-violet-100 text-xs font-semibold text-blue-700">
                 {initials}
               </div>
               {!collapsed && (
                 <div className="min-w-0">
-                  <p className="truncate text-xs font-medium text-slate-100">{user?.full_name}</p>
+                  <p className="truncate text-xs font-medium text-slate-900">{user?.full_name}</p>
                   <p className="truncate text-[11px] text-slate-500">{user?.email}</p>
                 </div>
               )}
@@ -171,7 +171,7 @@ export function DashboardLayout() {
               type="button"
               onClick={handleLogout}
               title="Sign out"
-              className="rounded-lg p-1.5 text-slate-400 transition-colors hover:bg-white/5 hover:text-rose-300"
+              className="rounded-lg p-1.5 text-slate-500 transition-colors hover:bg-rose-50 hover:text-rose-600"
             >
               <LogOut className="h-4 w-4" />
             </button>
@@ -183,16 +183,16 @@ export function DashboardLayout() {
       {mobileOpen && (
         <div className="fixed inset-0 z-50 flex md:hidden">
           <div
-            className="fixed inset-0 bg-black/65 backdrop-blur-sm"
+            className="fixed inset-0 bg-slate-900/35 backdrop-blur-sm"
             onClick={() => setMobileOpen(false)}
           />
-          <aside className="relative z-10 flex w-72 flex-col border-r border-slate-800 bg-obsidian-900 p-4">
+          <aside className="relative z-10 flex w-72 flex-col border-r border-slate-200 bg-white p-4 shadow-xl">
             <div className="flex items-center justify-between pb-4">
               <VeritasLogo />
               <button
                 type="button"
                 onClick={() => setMobileOpen(false)}
-                className="rounded-lg p-1.5 text-slate-400 hover:bg-white/5 hover:text-white"
+                className="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -209,8 +209,8 @@ export function DashboardLayout() {
                       clsx(
                         'flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium',
                         isActive
-                          ? 'border border-blue-400/25 bg-blue-600/15 text-blue-200'
-                          : 'text-slate-300 hover:bg-white/5'
+                          ? 'border border-blue-200 bg-blue-50 text-blue-700'
+                          : 'text-slate-600 hover:bg-slate-100'
                       )
                     }
                   >
@@ -223,7 +223,7 @@ export function DashboardLayout() {
             <button
               type="button"
               onClick={handleLogout}
-              className="mt-4 flex items-center justify-center gap-2 rounded-xl border border-slate-700 bg-obsidian-950 py-2.5 text-sm font-medium text-slate-200"
+              className="mt-4 flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-slate-50 py-2.5 text-sm font-medium text-slate-700"
             >
               <LogOut className="h-4 w-4" /> Sign Out
             </button>
@@ -233,11 +233,11 @@ export function DashboardLayout() {
 
       {/* Main Content Shell */}
       <div className="relative z-10 flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-20 flex h-14 items-center justify-between border-b border-slate-800/80 bg-obsidian-950/75 px-4 backdrop-blur-xl md:hidden">
+        <header className="sticky top-0 z-20 flex h-14 items-center justify-between border-b border-slate-200/80 bg-white/85 px-4 backdrop-blur-xl md:hidden">
           <button
             type="button"
             onClick={() => setMobileOpen(true)}
-            className="rounded-lg border border-slate-800 p-1.5 text-slate-300"
+            className="rounded-lg border border-slate-200 p-1.5 text-slate-700"
             aria-label="Open menu"
           >
             <Menu className="h-5 w-5" />

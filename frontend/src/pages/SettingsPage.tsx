@@ -51,18 +51,18 @@ export function SettingsPage() {
       className="space-y-6"
     >
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight text-white">Settings</h1>
-        <p className="mt-1 text-sm text-slate-400">
+        <h1 className="text-2xl font-semibold tracking-tight text-slate-900">Settings</h1>
+        <p className="mt-1 text-sm text-slate-500">
           Manage your researcher profile, password security, and active session.
         </p>
       </div>
 
       <div className="grid gap-6 lg:grid-cols-2">
         <Card>
-          <h2 className="text-base font-semibold text-white">Profile</h2>
+          <h2 className="text-base font-semibold text-slate-900">Profile</h2>
           <form onSubmit={handleProfileSave} className="mt-4 space-y-4">
             <div>
-              <label className="mb-1.5 block text-xs font-medium text-slate-300">Email</label>
+              <label className="mb-1.5 block text-xs font-medium text-slate-700">Email</label>
               <input
                 type="email"
                 value={user?.email || ''}
@@ -71,7 +71,7 @@ export function SettingsPage() {
               />
             </div>
             <div>
-              <label className="mb-1.5 block text-xs font-medium text-slate-300">Full Name</label>
+              <label className="mb-1.5 block text-xs font-medium text-slate-700">Full Name</label>
               <input
                 type="text"
                 value={fullName}
@@ -79,17 +79,17 @@ export function SettingsPage() {
                 className="veritas-input"
               />
             </div>
-            {profileMsg && <p className="text-xs font-medium text-emerald-400">{profileMsg}</p>}
+            {profileMsg && <p className="text-xs font-medium text-emerald-600">{profileMsg}</p>}
             <Button type="submit">Save Profile</Button>
           </form>
         </Card>
 
         <Card>
-          <h2 className="text-base font-semibold text-white">Security</h2>
+          <h2 className="text-base font-semibold text-slate-900">Security</h2>
           <form onSubmit={handlePasswordChange} className="mt-4 space-y-4">
             {securityErr && <ErrorState message={securityErr} />}
             <div>
-              <label className="mb-1.5 block text-xs font-medium text-slate-300">
+              <label className="mb-1.5 block text-xs font-medium text-slate-700">
                 Current Password
               </label>
               <input
@@ -100,7 +100,7 @@ export function SettingsPage() {
               />
             </div>
             <div>
-              <label className="mb-1.5 block text-xs font-medium text-slate-300">
+              <label className="mb-1.5 block text-xs font-medium text-slate-700">
                 New Password (min 8 chars)
               </label>
               <input
@@ -110,7 +110,7 @@ export function SettingsPage() {
                 className="veritas-input"
               />
             </div>
-            {securityMsg && <p className="text-xs font-medium text-emerald-400">{securityMsg}</p>}
+            {securityMsg && <p className="text-xs font-medium text-emerald-600">{securityMsg}</p>}
             <Button type="submit" variant="secondary">
               Update Password
             </Button>
@@ -121,9 +121,9 @@ export function SettingsPage() {
       <Card>
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
           <div>
-            <h2 className="text-base font-semibold text-white">Account Session</h2>
-            <p className="text-xs text-slate-400">
-              Role: <span className="font-mono font-medium text-blue-300">{user?.role}</span>
+            <h2 className="text-base font-semibold text-slate-900">Account Session</h2>
+            <p className="text-xs text-slate-500">
+              Role: <span className="font-mono font-medium text-blue-600">{user?.role}</span>
             </p>
           </div>
           <Button variant="danger" onClick={logout}>

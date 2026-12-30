@@ -32,42 +32,42 @@ const features = [
   {
     title: 'Evidence-Based Claim Decomposition',
     icon: FileSearch,
-    accent: 'from-blue-500/25 to-cyan-500/15 border-blue-400/30 text-blue-300',
+    accent: 'from-blue-50 to-cyan-50 border-blue-200 text-blue-600',
     description:
       'Break complex multi-part statements into atomic, independently verifiable claims with status tracking and dependency links.',
   },
   {
     title: 'Multi-Agent Adversarial Debate',
     icon: Scale,
-    accent: 'from-violet-500/25 to-indigo-500/15 border-violet-400/30 text-violet-300',
+    accent: 'from-violet-50 to-indigo-50 border-violet-200 text-violet-600',
     description:
       'Structured contracts connect Researcher, Adversarial Challenger, and Evidence Verification agents for transparent round-by-round debate.',
   },
   {
     title: 'Duplicate Source Detection',
     icon: CopyCheck,
-    accent: 'from-cyan-500/25 to-blue-500/15 border-cyan-400/30 text-cyan-300',
+    accent: 'from-cyan-50 to-blue-50 border-cyan-200 text-cyan-600',
     description:
       'Copy Check combines SHA-256 content hashing and canonical URL normalization to expose echoed sources and reporting clusters.',
   },
   {
     title: 'Explainable Consensus Verdicts',
     icon: FileCheck2,
-    accent: 'from-emerald-500/25 to-teal-500/15 border-emerald-400/30 text-emerald-300',
+    accent: 'from-emerald-50 to-teal-50 border-emerald-200 text-emerald-600',
     description:
       'Every verdict synthesizes claim-level outcomes, supporting and contradicting passages, unresolved claims, and immutable reasoning trails.',
   },
   {
     title: 'Source Traceability',
     icon: GitBranch,
-    accent: 'from-indigo-500/25 to-blue-500/15 border-indigo-400/30 text-indigo-300',
+    accent: 'from-indigo-50 to-blue-50 border-indigo-200 text-indigo-600',
     description:
       'Chain Check maintains a cycle-free claim dependency graph and automatically flags downstream claims when foundational premises shift.',
   },
   {
     title: 'Intelligent Verification Engine',
     icon: Cpu,
-    accent: 'from-purple-500/25 to-violet-500/15 border-purple-400/30 text-purple-300',
+    accent: 'from-purple-50 to-violet-50 border-purple-200 text-purple-600',
     description:
       'PostgreSQL + pgvector storage, Redis/Celery readiness, and strict RBAC APIs power scalable, provider-agnostic verification workflows.',
   },
@@ -123,7 +123,7 @@ export function LandingPage() {
   const [activeStep, setActiveStep] = useState(0)
 
   return (
-    <div className="relative min-h-screen overflow-x-hidden bg-obsidian-950 text-slate-100">
+    <div className="relative min-h-screen overflow-x-hidden bg-[#f6f8fc] text-slate-900">
       {/* Subtle global background atmosphere */}
       <div
         aria-hidden="true"
@@ -131,7 +131,7 @@ export function LandingPage() {
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none fixed -top-40 left-1/2 h-[540px] w-[900px] -translate-x-1/2 rounded-full bg-gradient-to-b from-blue-600/18 via-indigo-600/10 to-transparent blur-[110px]"
+        className="pointer-events-none fixed -top-40 left-1/2 h-[540px] w-[900px] -translate-x-1/2 rounded-full bg-gradient-to-b from-blue-200/45 via-indigo-200/25 to-transparent blur-[110px]"
       />
 
       {/* Floating Glass Navbar */}
@@ -146,7 +146,7 @@ export function LandingPage() {
               <a
                 key={link.href}
                 href={link.href}
-                className="rounded-lg px-3.5 py-2 text-sm font-medium text-slate-300 transition-colors hover:bg-white/5 hover:text-white"
+                className="rounded-lg px-3.5 py-2 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-100 hover:text-slate-900"
               >
                 {link.label}
               </a>
@@ -167,7 +167,7 @@ export function LandingPage() {
           <button
             type="button"
             onClick={() => setMobileMenuOpen((v) => !v)}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-700/70 bg-obsidian-900/70 text-slate-200 md:hidden"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-800 md:hidden"
             aria-label="Toggle navigation menu"
           >
             {mobileMenuOpen ? <X className="h-4.5 w-4.5" /> : <Menu className="h-4.5 w-4.5" />}
@@ -187,13 +187,13 @@ export function LandingPage() {
                   key={link.href}
                   href={link.href}
                   onClick={() => setMobileMenuOpen(false)}
-                  className="rounded-lg px-3 py-2.5 text-sm font-medium text-slate-200 hover:bg-white/5"
+                  className="rounded-lg px-3 py-2.5 text-sm font-medium text-slate-800 hover:bg-slate-100"
                 >
                   {link.label}
                 </a>
               ))}
             </nav>
-            <div className="mt-4 flex flex-col gap-2 border-t border-slate-800 pt-4">
+            <div className="mt-4 flex flex-col gap-2 border-t border-slate-200 pt-4">
               <Link to="/login" onClick={() => setMobileMenuOpen(false)}>
                 <Button variant="secondary" className="w-full">
                   Sign In
@@ -221,19 +221,19 @@ export function LandingPage() {
               transition={{ duration: 0.55, ease: 'easeOut' }}
               className="lg:col-span-6"
             >
-              <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-blue-400/25 bg-blue-500/10 px-3.5 py-1.5 text-xs font-medium text-blue-200 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
-                <Sparkles className="h-3.5 w-3.5 text-blue-300" />
+              <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-3.5 py-1.5 text-xs font-medium text-blue-700 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
+                <Sparkles className="h-3.5 w-3.5 text-blue-600" />
                 Evidence-Driven Multi-Agent Verification Infrastructure
               </div>
 
-              <h1 className="text-4xl font-bold leading-[1.08] tracking-tight text-white sm:text-5xl xl:text-[56px]">
+              <h1 className="text-4xl font-bold leading-[1.08] tracking-tight text-slate-900 sm:text-5xl xl:text-[56px]">
                 Agreement is not proof.{' '}
                 <span className="text-gradient-brand block">
                   Every claim must be traceable.
                 </span>
               </h1>
 
-              <p className="mt-6 max-w-xl text-base leading-relaxed text-slate-300/90 sm:text-lg">
+              <p className="mt-6 max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg">
                 VERITAS AI is an enterprise verification platform built for evidence-backed claim
                 decomposition, adversarial multi-agent debate, duplicate-source detection, and
                 explainable consensus verdicts.
@@ -253,17 +253,17 @@ export function LandingPage() {
               </div>
 
               {/* Compact architecture trust strip */}
-              <div className="mt-10 flex flex-wrap gap-x-6 gap-y-2 border-t border-slate-800/80 pt-6 text-xs text-slate-400">
+              <div className="mt-10 flex flex-wrap gap-x-6 gap-y-2 border-t border-slate-200 pt-6 text-xs text-slate-500">
                 <span className="inline-flex items-center gap-1.5">
-                  <ShieldCheck className="h-3.5 w-3.5 text-emerald-400" />
+                  <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" />
                   Argon2id + JWT Rotation
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <Layers className="h-3.5 w-3.5 text-blue-400" />
+                  <Layers className="h-3.5 w-3.5 text-blue-600" />
                   PostgreSQL + pgvector
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <Lock className="h-3.5 w-3.5 text-violet-400" />
+                  <Lock className="h-3.5 w-3.5 text-violet-600" />
                   Immutable Audit Logs
                 </span>
               </div>
@@ -282,17 +282,17 @@ export function LandingPage() {
         </section>
 
         {/* Platform Overview */}
-        <section id="platform" className="border-t border-slate-800/70 py-20 lg:py-24">
+        <section id="platform" className="border-t border-slate-200 py-20 lg:py-24">
           <div className="mx-auto max-w-6xl px-6">
             <div className="grid items-center gap-8 lg:grid-cols-12">
               <div className="lg:col-span-5">
-                <p className="font-mono text-xs font-medium uppercase tracking-[0.2em] text-blue-400">
+                <p className="font-mono text-xs font-medium uppercase tracking-[0.2em] text-blue-600">
                   Platform Architecture
                 </p>
-                <h2 className="mt-3 text-3xl font-semibold tracking-tight text-white">
+                <h2 className="mt-3 text-3xl font-semibold tracking-tight text-slate-900">
                   Built for rigorous, auditable truth discovery.
                 </h2>
-                <p className="mt-4 text-sm leading-relaxed text-slate-400">
+                <p className="mt-4 text-sm leading-relaxed text-slate-500">
                   Core infrastructure is strictly decoupled from autonomous AI reasoning. External
                   Researcher, Adversarial Challenger, and Evidence Verification agents connect
                   through typed, versioned contracts — ensuring transparency, reproducibility, and
@@ -323,11 +323,11 @@ export function LandingPage() {
                   },
                 ].map((stat) => (
                   <div key={stat.label} className="glass-surface rounded-2xl p-5">
-                    <p className="font-mono text-[11px] uppercase tracking-wider text-slate-400">
+                    <p className="font-mono text-[11px] uppercase tracking-wider text-slate-500">
                       {stat.label}
                     </p>
-                    <p className="mt-2 text-xl font-semibold text-white">{stat.value}</p>
-                    <p className="mt-1.5 text-xs leading-relaxed text-slate-400">{stat.desc}</p>
+                    <p className="mt-2 text-xl font-semibold text-slate-900">{stat.value}</p>
+                    <p className="mt-1.5 text-xs leading-relaxed text-slate-500">{stat.desc}</p>
                   </div>
                 ))}
               </div>
@@ -336,16 +336,16 @@ export function LandingPage() {
         </section>
 
         {/* Features Grid (3D Tilt Cards) */}
-        <section id="features" className="border-t border-slate-800/70 py-20 lg:py-24">
+        <section id="features" className="border-t border-slate-200 py-20 lg:py-24">
           <div className="mx-auto max-w-6xl px-6">
             <div className="max-w-2xl">
-              <p className="font-mono text-xs font-medium uppercase tracking-[0.2em] text-indigo-400">
+              <p className="font-mono text-xs font-medium uppercase tracking-[0.2em] text-indigo-600">
                 Capabilities
               </p>
-              <h2 className="mt-3 text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+              <h2 className="mt-3 text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl">
                 Enterprise verification infrastructure, engineered with depth.
               </h2>
-              <p className="mt-3 text-sm leading-relaxed text-slate-400 sm:text-base">
+              <p className="mt-3 text-sm leading-relaxed text-slate-500 sm:text-base">
                 Six integrated subsystems designed to make every claim accountable, every source
                 verifiable, and every verdict explainable.
               </p>
@@ -368,8 +368,8 @@ export function LandingPage() {
                       >
                         <Icon className="h-5 w-5" />
                       </div>
-                      <h3 className="mt-5 text-base font-semibold text-white">{feat.title}</h3>
-                      <p className="mt-2.5 text-sm leading-relaxed text-slate-400">
+                      <h3 className="mt-5 text-base font-semibold text-slate-900">{feat.title}</h3>
+                      <p className="mt-2.5 text-sm leading-relaxed text-slate-500">
                         {feat.description}
                       </p>
                     </TiltCard3D>
@@ -381,16 +381,16 @@ export function LandingPage() {
         </section>
 
         {/* How It Works (Interactive 6-Step Pipeline) */}
-        <section id="how-it-works" className="border-t border-slate-800/70 py-20 lg:py-24">
+        <section id="how-it-works" className="border-t border-slate-200 py-20 lg:py-24">
           <div className="mx-auto max-w-6xl px-6">
             <div className="max-w-2xl">
-              <p className="font-mono text-xs font-medium uppercase tracking-[0.2em] text-violet-400">
+              <p className="font-mono text-xs font-medium uppercase tracking-[0.2em] text-violet-600">
                 How It Works
               </p>
-              <h2 className="mt-3 text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+              <h2 className="mt-3 text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl">
                 Six-stage verification pipeline
               </h2>
-              <p className="mt-3 text-sm text-slate-400 sm:text-base">
+              <p className="mt-3 text-sm text-slate-500 sm:text-base">
                 Select any stage below to inspect how VERITAS AI tracks claims from submission to
                 explainable verdict.
               </p>
@@ -407,20 +407,20 @@ export function LandingPage() {
                     onClick={() => setActiveStep(i)}
                     className={`relative rounded-2xl border p-4 text-left transition-all duration-200 ${
                       isActive
-                        ? 'border-blue-400/50 bg-gradient-to-br from-blue-600/20 via-indigo-600/15 to-violet-600/20 shadow-glow-blue'
-                        : 'border-slate-800/90 bg-obsidian-900/65 hover:border-slate-700 hover:bg-obsidian-850/80'
+                        ? 'border-blue-400 bg-gradient-to-br from-blue-50 via-indigo-50 to-violet-50 shadow-[0_0_0_3px_rgba(59,130,246,0.12)]'
+                        : 'border-slate-200 bg-white/90 hover:border-slate-300 hover:bg-slate-50'
                     }`}
                   >
                     <span
                       className={`font-mono text-xs font-semibold ${
-                        isActive ? 'text-blue-300' : 'text-slate-500'
+                        isActive ? 'text-blue-600' : 'text-slate-500'
                       }`}
                     >
                       {step.num}
                     </span>
                     <p
                       className={`mt-2 text-sm font-semibold leading-snug ${
-                        isActive ? 'text-white' : 'text-slate-300'
+                        isActive ? 'text-slate-900' : 'text-slate-700'
                       }`}
                     >
                       {step.title}
@@ -429,7 +429,7 @@ export function LandingPage() {
                       className={`mt-3 h-1 rounded-full transition-all duration-300 ${
                         isActive
                           ? 'w-full bg-gradient-to-r from-blue-400 to-violet-400'
-                          : 'w-6 bg-slate-700/80'
+                          : 'w-6 bg-slate-300'
                       }`}
                     />
                   </button>
@@ -443,16 +443,16 @@ export function LandingPage() {
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.28 }}
-              className="glass-surface mt-6 flex flex-col justify-between gap-6 rounded-2xl border-blue-400/20 p-6 sm:flex-row sm:items-center sm:p-8"
+              className="glass-surface mt-6 flex flex-col justify-between gap-6 rounded-2xl border-blue-200 p-6 sm:flex-row sm:items-center sm:p-8"
             >
               <div className="max-w-2xl">
-                <span className="font-mono text-xs font-semibold uppercase tracking-widest text-blue-400">
+                <span className="font-mono text-xs font-semibold uppercase tracking-widest text-blue-600">
                   Stage {workflowSteps[activeStep].num} · {workflowSteps[activeStep].subtitle}
                 </span>
-                <h3 className="mt-2 text-2xl font-semibold text-white">
+                <h3 className="mt-2 text-2xl font-semibold text-slate-900">
                   {workflowSteps[activeStep].title}
                 </h3>
-                <p className="mt-3 text-sm leading-relaxed text-slate-300">
+                <p className="mt-3 text-sm leading-relaxed text-slate-700">
                   {workflowSteps[activeStep].description}
                 </p>
               </div>
@@ -466,27 +466,27 @@ export function LandingPage() {
         </section>
 
         {/* About / Security & CTA */}
-        <section id="about" className="border-t border-slate-800/70 py-20 lg:py-24">
+        <section id="about" className="border-t border-slate-200 py-20 lg:py-24">
           <div className="mx-auto max-w-6xl px-6">
-            <div className="glass-surface relative overflow-hidden rounded-3xl border-indigo-400/25 p-8 sm:p-12">
+            <div className="glass-surface relative overflow-hidden rounded-3xl border-indigo-200 p-8 sm:p-12">
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-violet-600/25 blur-[90px]"
+                className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-violet-300/25 blur-[90px]"
               />
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-blue-600/20 blur-[90px]"
+                className="pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-blue-300/25 blur-[90px]"
               />
 
               <div className="relative z-10 flex flex-col justify-between gap-8 lg:flex-row lg:items-center">
                 <div className="max-w-2xl">
-                  <p className="font-mono text-xs font-medium uppercase tracking-[0.2em] text-blue-300">
+                  <p className="font-mono text-xs font-medium uppercase tracking-[0.2em] text-blue-600">
                     About VERITAS AI
                   </p>
-                  <h2 className="mt-3 text-3xl font-semibold tracking-tight text-white">
+                  <h2 className="mt-3 text-3xl font-semibold tracking-tight text-slate-900">
                     Every claim traceable. Every source accountable.
                   </h2>
-                  <p className="mt-3 text-sm leading-relaxed text-slate-300 sm:text-base">
+                  <p className="mt-3 text-sm leading-relaxed text-slate-700 sm:text-base">
                     Designed as a modular, provider-agnostic verification platform with full audit
                     trails, strict ownership enforcement, and clean contracts for independently
                     developed AI agents.
@@ -511,7 +511,7 @@ export function LandingPage() {
       </main>
 
       {/* Footer */}
-      <footer className="relative z-10 border-t border-slate-800/70 py-10">
+      <footer className="relative z-10 border-t border-slate-200 py-10">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-6 sm:flex-row">
           <VeritasLogo />
           <p className="text-xs text-slate-500">

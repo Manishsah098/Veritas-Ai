@@ -65,16 +65,16 @@ export function InvestigationWorkspacePage() {
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
         <div>
           <div className="flex flex-wrap items-center gap-2.5">
-            <h1 className="text-2xl font-semibold tracking-tight text-white">
+            <h1 className="text-2xl font-semibold tracking-tight text-slate-900">
               Investigation Workspace
             </h1>
             <StatusBadge status={query.status} />
-            <span className="rounded-full border border-slate-700/80 bg-obsidian-900/75 px-2.5 py-0.5 text-xs font-medium text-slate-300">
+            <span className="rounded-full border border-slate-300 bg-white px-2.5 py-0.5 text-xs font-medium text-slate-700">
               {query.verification_category}
             </span>
           </div>
-          <p className="mt-2.5 text-sm leading-relaxed text-slate-200">{query.query_text}</p>
-          <div className="mt-2.5 flex flex-wrap gap-3 text-xs text-slate-400">
+          <p className="mt-2.5 text-sm leading-relaxed text-slate-800">{query.query_text}</p>
+          <div className="mt-2.5 flex flex-wrap gap-3 text-xs text-slate-500">
             <span className="font-mono text-slate-500">ID: {query.id}</span>
             {query.verification_config?.priority && (
               <span>Priority: {query.verification_config.priority}</span>
@@ -94,7 +94,7 @@ export function InvestigationWorkspacePage() {
                   href={src.url}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1 rounded-md border border-slate-700/70 bg-obsidian-900/70 px-2 py-0.5 font-mono text-[11px] text-blue-300 hover:border-blue-400/50"
+                  className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-2 py-0.5 font-mono text-[11px] text-blue-600 hover:border-blue-400"
                 >
                   {src.domain || src.canonical_url} (pending retrieval)
                 </a>
@@ -119,7 +119,7 @@ export function InvestigationWorkspacePage() {
       <div className="grid gap-6 lg:grid-cols-3">
         {/* Claim Decomposition + Chain Check */}
         <Card className="lg:col-span-1">
-          <h2 className="mb-3 text-sm font-semibold text-white">
+          <h2 className="mb-3 text-sm font-semibold text-slate-900">
             Claim Decomposition ({claims.length})
           </h2>
           {claims.length === 0 ? (
@@ -135,19 +135,19 @@ export function InvestigationWorkspacePage() {
                   onClick={() => setSelectedClaimId(c.id)}
                   className={`w-full rounded-xl border p-3.5 text-left transition-all ${
                     activeClaimId === c.id
-                      ? 'border-blue-400/50 bg-blue-600/15 shadow-glow-blue'
-                      : 'border-slate-800 bg-obsidian-950/60 hover:border-slate-700'
+                      ? 'border-blue-400 bg-blue-50 shadow-[0_0_0_3px_rgba(59,130,246,0.12)]'
+                      : 'border-slate-200 bg-slate-50/80 hover:border-slate-300'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2">
                     <StatusBadge status={c.status} />
                     {c.re_evaluation_required && (
-                      <span className="text-[10px] font-medium text-amber-300">
+                      <span className="text-[10px] font-medium text-amber-700">
                         Re-eval required
                       </span>
                     )}
                   </div>
-                  <p className="mt-2 text-xs leading-relaxed text-slate-200">{c.claim_text}</p>
+                  <p className="mt-2 text-xs leading-relaxed text-slate-800">{c.claim_text}</p>
                   <div className="mt-2 flex items-center gap-3 text-[11px] text-slate-500">
                     <span>Contradictions: {c.contradiction_count}</span>
                     {c.uncertainty_score !== null && (
@@ -160,16 +160,16 @@ export function InvestigationWorkspacePage() {
           )}
 
           {dependencies.length > 0 && (
-            <div className="mt-5 border-t border-slate-800 pt-4">
-              <h3 className="mb-2 flex items-center gap-1.5 text-xs font-semibold text-slate-300">
-                <GitBranch className="h-3.5 w-3.5 text-blue-400" />
+            <div className="mt-5 border-t border-slate-200 pt-4">
+              <h3 className="mb-2 flex items-center gap-1.5 text-xs font-semibold text-slate-700">
+                <GitBranch className="h-3.5 w-3.5 text-blue-600" />
                 Chain Check Dependencies ({dependencies.length})
               </h3>
-              <div className="space-y-1.5 text-[11px] text-slate-400">
+              <div className="space-y-1.5 text-[11px] text-slate-500">
                 {dependencies.map((d) => (
                   <div
                     key={d.id}
-                    className="rounded-lg border border-slate-800 bg-obsidian-950/70 px-2.5 py-1.5 font-mono"
+                    className="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 font-mono"
                   >
                     {d.parent_claim_id.slice(0, 8)} → {d.child_claim_id.slice(0, 8)} (
                     {d.dependency_type})
@@ -183,11 +183,11 @@ export function InvestigationWorkspacePage() {
         {/* Evidence Panel + Debate Timeline */}
         <div className="space-y-6 lg:col-span-2">
           <Card>
-            <h2 className="mb-3 text-sm font-semibold text-white">
+            <h2 className="mb-3 text-sm font-semibold text-slate-900">
               Proof-Carrying Evidence Panel
             </h2>
             {!activeClaimId ? (
-              <p className="text-xs text-slate-400">
+              <p className="text-xs text-slate-500">
                 Select a claim to inspect linked evidence and source provenance.
               </p>
             ) : claimEvidenceRes.isLoading ? (
@@ -202,7 +202,7 @@ export function InvestigationWorkspacePage() {
                 {claimEvidenceRes.data?.map((link) => (
                   <div
                     key={link.id}
-                    className="rounded-xl border border-slate-800 bg-obsidian-950/60 p-4"
+                    className="rounded-xl border border-slate-200 bg-slate-50/80 p-4"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex items-center gap-2">
@@ -216,14 +216,14 @@ export function InvestigationWorkspacePage() {
                           href={link.evidence.source.url}
                           target="_blank"
                           rel="noreferrer"
-                          className="inline-flex items-center gap-1 text-xs font-medium text-blue-400 hover:text-blue-300"
+                          className="inline-flex items-center gap-1 text-xs font-medium text-blue-600 hover:text-blue-600"
                         >
                           {link.evidence.source.title || link.evidence.source.domain || 'Source'}
                           <ExternalLink className="h-3 w-3" />
                         </a>
                       )}
                     </div>
-                    <p className="mt-2.5 text-xs leading-relaxed text-slate-200">
+                    <p className="mt-2.5 text-xs leading-relaxed text-slate-800">
                       {link.evidence?.extracted_passage}
                     </p>
                     {link.citation_reference && (
@@ -238,8 +238,8 @@ export function InvestigationWorkspacePage() {
           </Card>
 
           <Card>
-            <h2 className="mb-3 flex items-center gap-2 text-sm font-semibold text-white">
-              <MessageSquare className="h-4 w-4 text-violet-400" />
+            <h2 className="mb-3 flex items-center gap-2 text-sm font-semibold text-slate-900">
+              <MessageSquare className="h-4 w-4 text-violet-600" />
               Adaptive Debate Timeline
             </h2>
             {debates.length === 0 || debates.every((d) => d.messages.length === 0) ? (
@@ -253,21 +253,21 @@ export function InvestigationWorkspacePage() {
                   debate.messages.map((msg) => (
                     <div
                       key={msg.id}
-                      className="rounded-xl border border-slate-800 bg-obsidian-950/60 p-4"
+                      className="rounded-xl border border-slate-200 bg-slate-50/80 p-4"
                     >
                       <div className="flex items-center justify-between text-xs">
-                        <span className="font-mono font-semibold text-violet-300">
+                        <span className="font-mono font-semibold text-violet-600">
                           Round {msg.round_number} · {msg.agent_role}
                         </span>
                         <span className="text-slate-500">
                           {new Date(msg.created_at).toLocaleString()}
                         </span>
                       </div>
-                      <p className="mt-2 text-xs leading-relaxed text-slate-200">
+                      <p className="mt-2 text-xs leading-relaxed text-slate-800">
                         {msg.message_content}
                       </p>
                       {(msg.position_before || msg.position_after) && (
-                        <p className="mt-2 font-mono text-[11px] text-slate-400">
+                        <p className="mt-2 font-mono text-[11px] text-slate-500">
                           Position: {msg.position_before || '—'} → {msg.position_after || '—'}
                         </p>
                       )}

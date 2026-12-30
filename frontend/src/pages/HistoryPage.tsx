@@ -39,8 +39,8 @@ export function HistoryPage() {
       className="space-y-6"
     >
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight text-white">Investigation History</h1>
-        <p className="mt-1 text-sm text-slate-400">
+        <h1 className="text-2xl font-semibold tracking-tight text-slate-900">Investigation History</h1>
+        <p className="mt-1 text-sm text-slate-500">
           Search past verification queries and inspect immutable security audit logs.
         </p>
       </div>
@@ -83,7 +83,7 @@ export function HistoryPage() {
         />
       ) : (
         <Card>
-          <div className="divide-y divide-slate-800/80">
+          <div className="divide-y divide-slate-200">
             {queriesRes.data?.items.map((q) => (
               <div
                 key={q.id}
@@ -92,12 +92,12 @@ export function HistoryPage() {
                 <div className="min-w-0">
                   <Link
                     to={`/investigations/${q.id}`}
-                    className="block truncate text-sm font-medium text-slate-100 transition-colors hover:text-blue-300"
+                    className="block truncate text-sm font-medium text-slate-900 transition-colors hover:text-blue-600"
                   >
                     {q.query_text}
                   </Link>
                   <p className="mt-1 text-xs text-slate-500">
-                    <span className="font-mono text-slate-400">{q.id.slice(0, 8)}</span> ·{' '}
+                    <span className="font-mono text-slate-500">{q.id.slice(0, 8)}</span> ·{' '}
                     {q.verification_category} · {new Date(q.created_at).toLocaleString()}
                   </p>
                 </div>
@@ -105,7 +105,7 @@ export function HistoryPage() {
                   <StatusBadge status={q.status} />
                   <Link
                     to={`/verdicts/${q.id}`}
-                    className="text-xs font-medium text-blue-400 hover:text-blue-300"
+                    className="text-xs font-medium text-blue-600 hover:text-blue-600"
                   >
                     Verdict
                   </Link>
@@ -117,17 +117,17 @@ export function HistoryPage() {
       )}
 
       <Card>
-        <h2 className="mb-3 text-base font-semibold text-white">
+        <h2 className="mb-3 text-base font-semibold text-slate-900">
           Security & Verification Audit Log
         </h2>
         <div className="space-y-2 text-xs">
           {(auditRes.data?.items || []).map((log) => (
             <div
               key={log.id}
-              className="flex items-center justify-between border-b border-slate-800/70 pb-2"
+              className="flex items-center justify-between border-b border-slate-200 pb-2"
             >
               <div>
-                <span className="font-mono text-blue-300">{log.action}</span>
+                <span className="font-mono text-blue-600">{log.action}</span>
                 <span className="ml-2 text-slate-500">({log.resource_type})</span>
               </div>
               <span className="text-slate-500">{new Date(log.created_at).toLocaleString()}</span>

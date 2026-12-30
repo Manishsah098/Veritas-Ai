@@ -281,14 +281,14 @@ export function NewVerificationPage() {
         <div
           className={`fixed bottom-5 right-5 z-50 flex items-center gap-2.5 rounded-xl border px-4 py-3 text-sm font-medium shadow-2xl backdrop-blur-xl ${
             toast.type === 'success'
-              ? 'border-emerald-400/35 bg-emerald-950/85 text-emerald-200'
-              : 'border-rose-400/35 bg-rose-950/85 text-rose-200'
+              ? 'border-emerald-200 bg-emerald-50 text-emerald-800'
+              : 'border-rose-200 bg-rose-50 text-rose-800'
           }`}
         >
           {toast.type === 'success' ? (
-            <CheckCircle2 className="h-4 w-4 text-emerald-400" />
+            <CheckCircle2 className="h-4 w-4 text-emerald-600" />
           ) : (
-            <AlertCircle className="h-4 w-4 text-rose-400" />
+            <AlertCircle className="h-4 w-4 text-rose-600" />
           )}
           <span>{toast.message}</span>
         </div>
@@ -297,17 +297,17 @@ export function NewVerificationPage() {
       {/* Heading */}
       <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-white">
+          <h1 className="text-2xl font-semibold tracking-tight text-slate-900">
             New Verification Workspace
           </h1>
-          <p className="mt-1 text-sm text-slate-400">
+          <p className="mt-1 text-sm text-slate-500">
             Configure, validate, and submit structured verification requests with provenance
             tracking.
           </p>
         </div>
         <Link
           to="/history"
-          className="inline-flex items-center gap-1 text-xs font-medium text-blue-400 hover:text-blue-300"
+          className="inline-flex items-center gap-1 text-xs font-medium text-blue-600 hover:text-blue-600"
         >
           View Query History <ArrowUpRight className="h-3.5 w-3.5" />
         </Link>
@@ -329,11 +329,11 @@ export function NewVerificationPage() {
           {/* 1. Project Selection */}
           <Card>
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h2 className="flex items-center gap-2 text-base font-semibold text-white">
-                <FolderKanban className="h-4 w-4 text-blue-400" />
+              <h2 className="flex items-center gap-2 text-base font-semibold text-slate-900">
+                <FolderKanban className="h-4 w-4 text-blue-600" />
                 1. Project Selection
               </h2>
-              <label className="flex cursor-pointer items-center gap-2 text-xs font-medium text-slate-300">
+              <label className="flex cursor-pointer items-center gap-2 text-xs font-medium text-slate-700">
                 <input
                   type="checkbox"
                   checked={continueWithoutProject}
@@ -341,7 +341,7 @@ export function NewVerificationPage() {
                     setContinueWithoutProject(e.target.checked)
                     if (e.target.checked) setSelectedProjectId(null)
                   }}
-                  className="rounded border-slate-600 bg-obsidian-950 text-blue-500 focus:ring-blue-500/40"
+                  className="rounded border-slate-300 bg-[#f6f8fc] text-blue-500 focus:ring-blue-500/40"
                 />
                 Continue without a project
               </label>
@@ -375,7 +375,7 @@ export function NewVerificationPage() {
                 </div>
 
                 {projectsRes.isLoading ? (
-                  <div className="h-24 animate-pulse rounded-xl bg-slate-800/60" />
+                  <div className="h-24 animate-pulse rounded-xl bg-slate-200/70" />
                 ) : filteredProjects.length === 0 ? (
                   <EmptyState
                     title={
@@ -394,21 +394,21 @@ export function NewVerificationPage() {
                           onClick={() => setSelectedProjectId(p.id)}
                           className={`rounded-xl border p-3.5 text-left transition-all ${
                             active
-                              ? 'border-blue-400/60 bg-blue-600/15 shadow-glow-blue'
-                              : 'border-slate-800 bg-obsidian-950/60 hover:border-slate-700'
+                              ? 'border-blue-400 bg-blue-50 shadow-[0_0_0_3px_rgba(59,130,246,0.12)]'
+                              : 'border-slate-200 bg-slate-50/80 hover:border-slate-300'
                           }`}
                         >
                           <div className="flex items-center justify-between gap-2">
-                            <span className="truncate text-sm font-medium text-white">
+                            <span className="truncate text-sm font-medium text-slate-900">
                               {p.name}
                             </span>
                             {p.category && (
-                              <span className="shrink-0 rounded border border-slate-700 bg-obsidian-900 px-1.5 py-0.5 text-[10px] font-medium text-slate-300">
+                              <span className="shrink-0 rounded border border-slate-300 bg-white px-1.5 py-0.5 text-[10px] font-medium text-slate-700">
                                 {p.category}
                               </span>
                             )}
                           </div>
-                          <p className="mt-1 line-clamp-2 text-xs text-slate-400">
+                          <p className="mt-1 line-clamp-2 text-xs text-slate-500">
                             {p.description || 'No description provided'}
                           </p>
                         </button>
@@ -423,12 +423,12 @@ export function NewVerificationPage() {
           {/* 2. Verification Query */}
           <Card>
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h2 className="text-base font-semibold text-white">2. Verification Query</h2>
+              <h2 className="text-base font-semibold text-slate-900">2. Verification Query</h2>
               {queryText.length > 0 && (
                 <button
                   type="button"
                   onClick={() => setQueryText('')}
-                  className="inline-flex items-center gap-1 text-xs font-medium text-slate-400 hover:text-white"
+                  className="inline-flex items-center gap-1 text-xs font-medium text-slate-500 hover:text-slate-900"
                 >
                   <X className="h-3.5 w-3.5" /> Clear query
                 </button>
@@ -436,7 +436,7 @@ export function NewVerificationPage() {
             </div>
 
             <div className="mt-3.5">
-              <label className="mb-1.5 block text-xs font-medium text-slate-300">
+              <label className="mb-1.5 block text-xs font-medium text-slate-700">
                 Verification Category
               </label>
               <select
@@ -454,15 +454,15 @@ export function NewVerificationPage() {
 
             <div className="mt-4">
               <div className="mb-1.5 flex items-center justify-between">
-                <label className="text-xs font-medium text-slate-300">
+                <label className="text-xs font-medium text-slate-700">
                   Claim or Multi-Part Statement
                 </label>
                 <span
                   className={`font-mono text-xs ${
                     trimmedQueryLen > 5000
-                      ? 'text-rose-400'
+                      ? 'text-rose-600'
                       : trimmedQueryLen >= 10
-                        ? 'text-emerald-400'
+                        ? 'text-emerald-600'
                         : 'text-slate-500'
                   }`}
                 >
@@ -479,8 +479,8 @@ export function NewVerificationPage() {
             </div>
 
             <div className="mt-3.5">
-              <p className="mb-2 flex items-center gap-1.5 text-xs font-medium text-slate-400">
-                <Sparkles className="h-3.5 w-3.5 text-blue-400" />
+              <p className="mb-2 flex items-center gap-1.5 text-xs font-medium text-slate-500">
+                <Sparkles className="h-3.5 w-3.5 text-blue-600" />
                 Example multi-part queries:
               </p>
               <div className="flex flex-wrap gap-2">
@@ -492,7 +492,7 @@ export function NewVerificationPage() {
                       setQueryText(ex.text)
                       setVerificationCategory(ex.category)
                     }}
-                    className="rounded-full border border-slate-700/80 bg-obsidian-950/70 px-3 py-1 text-xs font-medium text-slate-300 transition-colors hover:border-blue-400/50 hover:bg-blue-500/15 hover:text-blue-200"
+                    className="rounded-full border border-slate-300 bg-slate-50 px-3 py-1 text-xs font-medium text-slate-700 transition-colors hover:border-blue-400 hover:bg-blue-50 hover:text-blue-700"
                   >
                     {ex.label}
                   </button>
@@ -509,25 +509,25 @@ export function NewVerificationPage() {
               className="flex w-full items-center justify-between text-left"
             >
               <div>
-                <h2 className="text-base font-semibold text-white">
+                <h2 className="text-base font-semibold text-slate-900">
                   3. Verification Configuration
                 </h2>
-                <p className="mt-0.5 text-xs text-slate-400">
+                <p className="mt-0.5 text-xs text-slate-500">
                   Priority: {priority} · Depth: {researchDepth} · Evidence: {preferredEvidenceType}
                 </p>
               </div>
               {advancedOpen ? (
-                <ChevronUp className="h-4 w-4 text-slate-400" />
+                <ChevronUp className="h-4 w-4 text-slate-500" />
               ) : (
-                <ChevronDown className="h-4 w-4 text-slate-400" />
+                <ChevronDown className="h-4 w-4 text-slate-500" />
               )}
             </button>
 
             {advancedOpen && (
-              <div className="mt-4 space-y-4 border-t border-slate-800 pt-4">
+              <div className="mt-4 space-y-4 border-t border-slate-200 pt-4">
                 <div className="grid gap-4 sm:grid-cols-3">
                   <div>
-                    <label className="mb-1.5 block text-xs font-medium text-slate-300">
+                    <label className="mb-1.5 block text-xs font-medium text-slate-700">
                       Priority
                     </label>
                     <select
@@ -543,7 +543,7 @@ export function NewVerificationPage() {
                     </select>
                   </div>
                   <div>
-                    <label className="mb-1.5 block text-xs font-medium text-slate-300">
+                    <label className="mb-1.5 block text-xs font-medium text-slate-700">
                       Research Depth
                     </label>
                     <select
@@ -559,7 +559,7 @@ export function NewVerificationPage() {
                     </select>
                   </div>
                   <div>
-                    <label className="mb-1.5 block text-xs font-medium text-slate-300">
+                    <label className="mb-1.5 block text-xs font-medium text-slate-700">
                       Preferred Evidence
                     </label>
                     <select
@@ -579,7 +579,7 @@ export function NewVerificationPage() {
                 </div>
 
                 <div>
-                  <label className="mb-1.5 block text-xs font-medium text-slate-300">
+                  <label className="mb-1.5 block text-xs font-medium text-slate-700">
                     Optional Background Context
                   </label>
                   <textarea
@@ -596,11 +596,11 @@ export function NewVerificationPage() {
 
           {/* 4. Source Management */}
           <Card>
-            <h2 className="flex items-center gap-2 text-base font-semibold text-white">
-              <Link2 className="h-4 w-4 text-blue-400" />
+            <h2 className="flex items-center gap-2 text-base font-semibold text-slate-900">
+              <Link2 className="h-4 w-4 text-blue-600" />
               4. Supplied Source URLs (Optional)
             </h2>
-            <p className="mt-1 text-xs text-slate-400">
+            <p className="mt-1 text-xs text-slate-500">
               Attach reference URLs for future agent retrieval. URLs are stored as pending and are
               not fetched or verified until external agents run.
             </p>
@@ -623,26 +623,26 @@ export function NewVerificationPage() {
                 <Plus className="h-4 w-4" /> Add URL
               </Button>
             </div>
-            {sourceError && <p className="mt-1.5 text-xs text-rose-400">{sourceError}</p>}
+            {sourceError && <p className="mt-1.5 text-xs text-rose-600">{sourceError}</p>}
 
             {sourceUrls.length > 0 && (
               <ul className="mt-3 space-y-2">
                 {sourceUrls.map((url, idx) => (
                   <li
                     key={url}
-                    className="flex items-center justify-between gap-2 rounded-xl border border-slate-800 bg-obsidian-950/65 px-3 py-2 text-xs"
+                    className="flex items-center justify-between gap-2 rounded-xl border border-slate-200 bg-slate-50/90 px-3 py-2 text-xs"
                   >
                     <div className="flex min-w-0 items-center gap-2">
                       <ExternalLink className="h-3.5 w-3.5 shrink-0 text-slate-500" />
-                      <span className="truncate font-mono text-slate-200">{url}</span>
-                      <span className="shrink-0 rounded border border-slate-700 bg-obsidian-900 px-1.5 py-0.5 text-[10px] text-slate-400">
+                      <span className="truncate font-mono text-slate-800">{url}</span>
+                      <span className="shrink-0 rounded border border-slate-300 bg-white px-1.5 py-0.5 text-[10px] text-slate-500">
                         Pending retrieval
                       </span>
                     </div>
                     <button
                       type="button"
                       onClick={() => handleRemoveSource(idx)}
-                      className="text-slate-500 hover:text-rose-400"
+                      className="text-slate-500 hover:text-rose-600"
                       title="Remove source"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
@@ -659,12 +659,12 @@ export function NewVerificationPage() {
           {/* Verification Readiness Summary */}
           <Card>
             <div className="flex items-center justify-between">
-              <h2 className="text-sm font-semibold text-white">Verification Readiness</h2>
-              <span className="font-mono text-xs font-semibold text-blue-300">
+              <h2 className="text-sm font-semibold text-slate-900">Verification Readiness</h2>
+              <span className="font-mono text-xs font-semibold text-blue-600">
                 {completenessScore}%
               </span>
             </div>
-            <div className="mt-2.5 h-1.5 overflow-hidden rounded-full bg-slate-800">
+            <div className="mt-2.5 h-1.5 overflow-hidden rounded-full bg-slate-200">
               <div
                 className="h-full rounded-full bg-gradient-to-r from-blue-500 via-indigo-500 to-violet-500 transition-all duration-300"
                 style={{ width: `${completenessScore}%` }}
@@ -673,37 +673,37 @@ export function NewVerificationPage() {
 
             <dl className="mt-4 space-y-2.5 text-xs">
               <div className="flex justify-between gap-2">
-                <dt className="text-slate-400">Project</dt>
-                <dd className="truncate font-medium text-slate-100">
+                <dt className="text-slate-500">Project</dt>
+                <dd className="truncate font-medium text-slate-900">
                   {continueWithoutProject
                     ? 'Standalone (No Project)'
                     : selectedProject?.name || 'Not selected'}
                 </dd>
               </div>
               <div className="flex justify-between gap-2">
-                <dt className="text-slate-400">Query Length</dt>
-                <dd className="font-mono text-slate-200">{trimmedQueryLen} chars</dd>
+                <dt className="text-slate-500">Query Length</dt>
+                <dd className="font-mono text-slate-800">{trimmedQueryLen} chars</dd>
               </div>
               <div className="flex justify-between gap-2">
-                <dt className="text-slate-400">Category</dt>
-                <dd className="font-medium text-slate-100">{verificationCategory}</dd>
+                <dt className="text-slate-500">Category</dt>
+                <dd className="font-medium text-slate-900">{verificationCategory}</dd>
               </div>
               <div className="flex justify-between gap-2">
-                <dt className="text-slate-400">Depth / Priority</dt>
-                <dd className="font-medium text-slate-100">
+                <dt className="text-slate-500">Depth / Priority</dt>
+                <dd className="font-medium text-slate-900">
                   {researchDepth} · {priority}
                 </dd>
               </div>
               <div className="flex justify-between gap-2">
-                <dt className="text-slate-400">Supplied Sources</dt>
-                <dd className="font-mono text-slate-200">{sourceUrls.length}</dd>
+                <dt className="text-slate-500">Supplied Sources</dt>
+                <dd className="font-mono text-slate-800">{sourceUrls.length}</dd>
               </div>
             </dl>
 
             {warnings.length > 0 && (
-              <div className="mt-4 rounded-xl border border-amber-400/25 bg-amber-950/30 p-3 text-xs text-amber-200">
-                <p className="font-medium text-amber-300">Before submitting:</p>
-                <ul className="mt-1 list-disc space-y-0.5 pl-4 text-amber-200/90">
+              <div className="mt-4 rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-800">
+                <p className="font-medium text-amber-700">Before submitting:</p>
+                <ul className="mt-1 list-disc space-y-0.5 pl-4 text-amber-800">
                   {warnings.map((w) => (
                     <li key={w}>{w}</li>
                   ))}
@@ -723,11 +723,11 @@ export function NewVerificationPage() {
 
           {/* Quick Create Project */}
           <Card>
-            <h2 className="flex items-center gap-2 text-sm font-semibold text-white">
-              <FolderPlus className="h-4 w-4 text-blue-400" />
+            <h2 className="flex items-center gap-2 text-sm font-semibold text-slate-900">
+              <FolderPlus className="h-4 w-4 text-blue-600" />
               Quick Create Project
             </h2>
-            <p className="mt-1 text-xs text-slate-400">
+            <p className="mt-1 text-xs text-slate-500">
               Create and auto-select a project without losing your current query.
             </p>
             <div className="mt-4 space-y-3">

@@ -76,25 +76,25 @@ export function DashboardPage() {
       label: 'Total Queries',
       value: totalQueries,
       icon: Activity,
-      tone: 'text-blue-300 bg-blue-500/15 border-blue-400/25',
+      tone: 'text-blue-600 bg-blue-50 border-blue-200',
     },
     {
       label: 'Completed Verifications',
       value: completedCount,
       icon: CheckCircle2,
-      tone: 'text-emerald-300 bg-emerald-500/15 border-emerald-400/25',
+      tone: 'text-emerald-700 bg-emerald-50 border-emerald-200',
     },
     {
       label: 'Pending / Active',
       value: pendingCount,
       icon: Clock,
-      tone: 'text-violet-300 bg-violet-500/15 border-violet-400/25',
+      tone: 'text-violet-600 bg-violet-50 border-violet-200',
     },
     {
       label: failedCount > 0 ? 'Failed / Disputed' : 'Projects',
       value: failedCount > 0 ? failedCount : projectsCount,
       icon: FolderKanban,
-      tone: 'text-indigo-300 bg-indigo-500/15 border-indigo-400/25',
+      tone: 'text-indigo-600 bg-indigo-50 border-indigo-200',
     },
   ]
 
@@ -107,10 +107,10 @@ export function DashboardPage() {
     >
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-white">
+          <h1 className="text-2xl font-semibold tracking-tight text-slate-900">
             Verification Dashboard
           </h1>
-          <p className="mt-1 text-sm text-slate-400">
+          <p className="mt-1 text-sm text-slate-500">
             Real-time overview of investigations, projects, and agent bus readiness.
           </p>
         </div>
@@ -133,16 +133,16 @@ export function DashboardPage() {
         {kpis.map((kpi) => {
           const Icon = kpi.icon
           return (
-            <Card key={kpi.label} className="group hover:border-blue-400/30">
+            <Card key={kpi.label} className="group hover:border-blue-200">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-medium text-slate-400">{kpi.label}</span>
+                <span className="text-xs font-medium text-slate-500">{kpi.label}</span>
                 <span
                   className={`flex h-8 w-8 items-center justify-center rounded-lg border ${kpi.tone}`}
                 >
                   <Icon className="h-4 w-4" />
                 </span>
               </div>
-              <p className="mt-3 text-3xl font-semibold tracking-tight text-white">{kpi.value}</p>
+              <p className="mt-3 text-3xl font-semibold tracking-tight text-slate-900">{kpi.value}</p>
             </Card>
           )
         })}
@@ -152,10 +152,10 @@ export function DashboardPage() {
         {/* Recent Investigations */}
         <Card className="lg:col-span-2">
           <div className="mb-4 flex items-center justify-between">
-            <h2 className="text-base font-semibold text-white">Recent Investigations</h2>
+            <h2 className="text-base font-semibold text-slate-900">Recent Investigations</h2>
             <Link
               to="/history"
-              className="inline-flex items-center gap-1 text-xs font-medium text-blue-400 hover:text-blue-300"
+              className="inline-flex items-center gap-1 text-xs font-medium text-blue-600 hover:text-blue-600"
             >
               View all <ArrowUpRight className="h-3.5 w-3.5" />
             </Link>
@@ -171,17 +171,17 @@ export function DashboardPage() {
               }
             />
           ) : (
-            <div className="divide-y divide-slate-800/80">
+            <div className="divide-y divide-slate-200">
               {queries.slice(0, 6).map((q) => (
                 <Link
                   key={q.id}
                   to={`/investigations/${q.id}`}
-                  className="flex items-center justify-between gap-4 rounded-xl px-2.5 py-3.5 transition-colors hover:bg-white/[0.04]"
+                  className="flex items-center justify-between gap-4 rounded-xl px-2.5 py-3.5 transition-colors hover:bg-slate-50"
                 >
                   <div className="min-w-0">
-                    <p className="truncate text-sm font-medium text-slate-100">{q.query_text}</p>
+                    <p className="truncate text-sm font-medium text-slate-900">{q.query_text}</p>
                     <p className="mt-1 text-xs text-slate-500">
-                      <span className="font-mono text-slate-400">{q.id.slice(0, 8)}</span> ·{' '}
+                      <span className="font-mono text-slate-500">{q.id.slice(0, 8)}</span> ·{' '}
                       {q.verification_category} · {new Date(q.created_at).toLocaleString()}
                     </p>
                   </div>
@@ -195,19 +195,19 @@ export function DashboardPage() {
         {/* Status Distribution & Audit Activity */}
         <div className="space-y-6">
           <Card>
-            <h2 className="mb-4 text-base font-semibold text-white">Status Distribution</h2>
+            <h2 className="mb-4 text-base font-semibold text-slate-900">Status Distribution</h2>
             <div className="space-y-3.5">
               {statusBreakdown.map((row) => {
                 const pct = totalQueries > 0 ? Math.round((row.count / totalQueries) * 100) : 0
                 return (
                   <div key={row.status}>
                     <div className="mb-1.5 flex items-center justify-between text-xs">
-                      <span className="text-slate-300">{row.label}</span>
-                      <span className="font-mono text-slate-400">
+                      <span className="text-slate-700">{row.label}</span>
+                      <span className="font-mono text-slate-500">
                         {row.count} <span className="text-slate-600">({pct}%)</span>
                       </span>
                     </div>
-                    <div className="h-1.5 overflow-hidden rounded-full bg-slate-800/90">
+                    <div className="h-1.5 overflow-hidden rounded-full bg-slate-200/80">
                       <div
                         className={`h-full rounded-full bg-gradient-to-r transition-all duration-500 ${row.bar}`}
                         style={{ width: `${pct}%` }}
@@ -220,7 +220,7 @@ export function DashboardPage() {
           </Card>
 
           <Card>
-            <h2 className="mb-3 text-base font-semibold text-white">Recent Audit Activity</h2>
+            <h2 className="mb-3 text-base font-semibold text-slate-900">Recent Audit Activity</h2>
             <div className="space-y-2.5 text-xs">
               {(auditRes.data?.items || []).length === 0 ? (
                 <p className="text-slate-500">No audit events recorded yet.</p>
@@ -228,9 +228,9 @@ export function DashboardPage() {
                 auditRes.data?.items.map((log) => (
                   <div
                     key={log.id}
-                    className="flex items-center justify-between gap-2 rounded-lg border border-slate-800/70 bg-obsidian-950/50 px-2.5 py-2"
+                    className="flex items-center justify-between gap-2 rounded-lg border border-slate-200 bg-slate-50/70 px-2.5 py-2"
                   >
-                    <span className="truncate font-mono text-blue-300">{log.action}</span>
+                    <span className="truncate font-mono text-blue-600">{log.action}</span>
                     <span className="shrink-0 text-slate-500">
                       {new Date(log.created_at).toLocaleTimeString()}
                     </span>
