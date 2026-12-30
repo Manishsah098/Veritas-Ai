@@ -78,31 +78,33 @@
 }
 
 /* Form controls light theme polish */
-.veritas-input {
-  width: 100%;
-  border-radius: 0.625rem;
-  border: 1px solid rgba(148, 163, 184, 0.45);
-  background: #ffffff;
-  padding: 0.625rem 0.875rem;
-  font-size: 0.875rem;
-  color: #0f172a;
-  transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
-}
+@layer components {
+  .veritas-input {
+    width: 100%;
+    border-radius: 0.625rem;
+    border: 1px solid rgba(148, 163, 184, 0.45);
+    background: #ffffff;
+    padding: 0.625rem 0.875rem;
+    font-size: 0.875rem;
+    color: #0f172a;
+    transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+  }
 
-.veritas-input::placeholder {
-  color: #94a3b8;
-}
+  .veritas-input::placeholder {
+    color: #94a3b8;
+  }
 
-.veritas-input:focus {
-  outline: none;
-  border-color: #3b82f6;
-  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.16);
-  background: #ffffff;
-}
+  .veritas-input:focus {
+    outline: none;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.16);
+    background: #ffffff;
+  }
 
-.veritas-input option {
-  background: #ffffff;
-  color: #0f172a;
+  .veritas-input option {
+    background: #ffffff;
+    color: #0f172a;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
