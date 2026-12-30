@@ -58,13 +58,43 @@ export function InvestigationWorkspacePage() {
     <div className="space-y-6">
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
         <div>
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-2.5">
             <h1 className="text-xl font-semibold text-slate-900">Investigation Workspace</h1>
             <StatusBadge status={query.status} />
+            <span className="rounded-full border border-slate-200 bg-white px-2.5 py-0.5 text-xs font-medium text-slate-700">
+              {query.verification_category}
+            </span>
           </div>
           <p className="mt-2 text-sm text-slate-700">{query.query_text}</p>
+          <div className="mt-2 flex flex-wrap gap-3 text-xs text-slate-500">
+            <span className="font-mono">ID: {query.id}</span>
+            {query.verification_config?.priority && (
+              <span>Priority: {query.verification_config.priority}</span>
+            )}
+            {query.verification_config?.research_depth && (
+              <span>Depth: {query.verification_config.research_depth}</span>
+            )}
+            {query.verification_config?.preferred_evidence_type && (
+              <span>Evidence: {query.verification_config.preferred_evidence_type}</span>
+            )}
+          </div>
+          {query.supplied_sources?.length > 0 && (
+            <div className="mt-2 flex flex-wrap gap-2">
+              {query.supplied_sources.map((src) => (
+                <a
+                  key={src.canonical_url}
+                  href={src.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1 rounded border border-slate-200 bg-white px-2 py-0.5 font-mono text-[11px] text-blue-600 hover:underline"
+                >
+                  {src.domain || src.canonical_url} (pending retrieval)
+                </a>
+              ))}
+            </div>
+          )}
           {statusRes.data && (
-            <p className="mt-1 text-xs text-slate-500">{statusRes.data.message}</p>
+            <p className="mt-2 text-xs text-slate-500">{statusRes.data.message}</p>
           )}
         </div>
         {verdict && (
