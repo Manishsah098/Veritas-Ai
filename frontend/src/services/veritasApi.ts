@@ -10,6 +10,7 @@ import type {
   EvidenceItem,
   PaginatedResponse,
   Project,
+  QueryCreatePayload,
   QueryItem,
   QueryResultsResponse,
   QueryStatusResponse,
@@ -41,16 +42,28 @@ export const veritasApi = {
     }),
 
   // Projects
-  listProjects: (page = 1, pageSize = 50) =>
-    apiRequest<PaginatedResponse<Project>>(`/projects?page=${page}&page_size=${pageSize}`),
-  createProject: (data: { name: string; description?: string }) =>
-    apiRequest<Project>('/projects', { method: 'POST', body: JSON.stringify(data) }),
+  listProjects: (page = 1, pageSize = 50, search?: string, category?: string) => {
+    const qs = new URLSearchParams({ page: String(page), page_size: String(pageSize) })
+    if (search) qs.set('search', search)
+    if (category) qs.set('category', category)
+    return apiRequest<PaginatedResponse<Project>>(`/projects?${qs.toString()}`)
+  },
+  createProject: (data: {
+    name: string
+    description?: string
+    category?: string
+    tags?: string[]
+  }) => apiRequest<Project>('/projects', { method: 'POST', body: JSON.stringify(data) }),
   deleteProject: (id: string) =>
     apiRequest<{ message: string }>(`/projects/${id}`, { method: 'DELETE' }),
 
   // Queries
-  submitQuery: (data: { project_id: string; query_text: string }) =>
-    apiRequest<QueryItem>('/queries', { method: 'POST', body: JSON.stringify(data) }),
+  submitQuery: (data: QueryCreatePayload) =>
+    apiRequest<QueryItem>('/queries', {
+      method: 'POST',
+      headers: { 'Idempotency-Key': data.idempotency_key },
+      body: JSON.stringify(data),
+    }),
   listQueries: (params: {
     page?: number
     page_size?: number
