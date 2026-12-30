@@ -1,8 +1,8 @@
 from functools import lru_cache
-from typing import List
+from typing import Annotated, List
 
 from pydantic import field_validator
-from pydantic_settings import BaseSettings, SettingsConfigDict
+from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
 
 
 class Settings(BaseSettings):
@@ -21,7 +21,11 @@ class Settings(BaseSettings):
     API_V1_PREFIX: str = "/api/v1"
 
     SECRET_KEY: str = "dev_only_insecure_secret_change_in_production_64chars_minimum"
-    ALLOWED_ORIGINS: List[str] = ["http://localhost:5173", "http://localhost:3000"]
+    ALLOWED_ORIGINS: Annotated[List[str], NoDecode] = [
+        "http://localhost:5173",
+        "http://127.0.0.1:5173",
+        "http://localhost:3000",
+    ]
     MAX_REQUEST_SIZE_BYTES: int = 2_097_152  # 2 MiB
 
     DATABASE_URL: str = (
@@ -43,6 +47,18 @@ class Settings(BaseSettings):
 
     AGENT_INTEGRATION_ENABLED: bool = False
     AGENT_WEBHOOK_SECRET: str = ""
+
+    @field_validator("DATABASE_URL", mode="before")
+    @classmethod
+    def normalize_database_url(cls, value: str) -> str:
+        if isinstance(value, str):
+            val = value.strip()
+            if val.startswith("postgres://"):
+                return "postgresql+asyncpg://" + val[len("postgres://"):]
+            if val.startswith("postgresql://") and "+asyncpg" not in val:
+                return "postgresql+asyncpg://" + val[len("postgresql://"):]
+            return val
+        return value
 
     @field_validator("ALLOWED_ORIGINS", mode="before")
     @classmethod
