@@ -1,4 +1,4 @@
-import React, { createContext, useContext } from 'react'
+import React, { createContext, useContext, useState } from 'react'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import {
   clearTokens,
@@ -22,7 +22,7 @@ const AuthContext = createContext<AuthContextValue | null>(null)
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const queryClient = useQueryClient()
-  const hasToken = Boolean(getAccessToken())
+  const [hasToken, setHasToken] = useState(() => Boolean(getAccessToken()))
 
   const { data: user = null, isLoading } = useQuery<User | null>({
     queryKey: ['auth', 'me'],
@@ -32,6 +32,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         return await veritasApi.getMe()
       } catch {
         clearTokens()
+        setHasToken(false)
         return null
       }
     },
@@ -42,7 +43,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const login = async (email: string, password: string) => {
     const tokens = await veritasApi.login({ email, password })
     setTokens(tokens)
-    await queryClient.invalidateQueries({ queryKey: ['auth', 'me'] })
+    setHasToken(true)
+    const me = await veritasApi.getMe()
+    queryClient.setQueryData(['auth', 'me'], me)
   }
 
   const register = async (email: string, fullName: string, password: string) => {
@@ -57,6 +60,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       // ignore network error on logout
     } finally {
       clearTokens()
+      setHasToken(false)
+      queryClient.setQueryData(['auth', 'me'], null)
       queryClient.clear()
     }
   }
@@ -65,7 +70,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     <AuthContext.Provider
       value={{
         user,
-        isLoading: hasToken && isLoading,
+        isLoading: hasToken && isLoading && !user,
         isAuthenticated: Boolean(user),
         login,
         register,
