@@ -76,8 +76,22 @@ class AgentClaimStatusUpdate(BaseModel):
     investigation_status: Optional[str] = None
 
 
+class AgentConnectionState(str, enum.Enum):
+    CONNECTED = "connected"
+    NOT_CONNECTED = "not_connected"
+    ERROR = "error"
+
+
+class AgentRoleStatus(BaseModel):
+    role: AgentRoleEnum
+    label: str
+    status: AgentConnectionState
+    detail: str
+
+
 class AgentHealthStatus(BaseModel):
     configured: bool
     registered_roles: List[AgentRoleEnum]
     missing_roles: List[AgentRoleEnum]
+    agents: List[AgentRoleStatus] = Field(default_factory=list)
     message: str
