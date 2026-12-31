@@ -20,7 +20,7 @@ VERITAS AI enforces a strict separation between **platform infrastructure** and 
 
 ---
 
-## System Architecture design 
+## System Architecture 
 
 ```text
 +-------------------------------------------------------------------------+
