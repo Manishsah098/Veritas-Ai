@@ -1,31 +1,69 @@
+<div align="center">
+
 # VERITAS AI
 
 **Evidence-Driven Multi-Agent Debate, Adaptive Verification & Consensus Intelligence Platform**
 
 > *"Agreement is not proof. Every claim must be traceable, every source must be accountable, and every verdict must be explainable."*
 
+<p>
+  <a href="https://veritas-ai-sigma-lime.vercel.app/">
+    <img src="https://img.shields.io/badge/Live_Demo-VERITAS_AI-2563EB?style=for-the-badge&logo=vercel&logoColor=white" alt="Live Demo" />
+  </a>
+  <a href="#-api-reference">
+    <img src="https://img.shields.io/badge/API-FastAPI_v1-009688?style=for-the-badge&logo=fastapi&logoColor=white" alt="FastAPI" />
+  </a>
+  <a href="#-quick-start">
+    <img src="https://img.shields.io/badge/Frontend-React_+_Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white" alt="React + Vite" />
+  </a>
+  <a href="#-testing--quality">
+    <img src="https://img.shields.io/badge/Tests-11%2F11_Passing-16A34A?style=for-the-badge&logo=pytest&logoColor=white" alt="Pytest" />
+  </a>
+</p>
+
+<p>
+  <img src="https://img.shields.io/badge/Python-3.12+-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python" />
+  <img src="https://img.shields.io/badge/TypeScript-5.7-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript" />
+  <img src="https://img.shields.io/badge/PostgreSQL_16-pgvector-4169E1?style=flat-square&logo=postgresql&logoColor=white" alt="PostgreSQL" />
+  <img src="https://img.shields.io/badge/Redis_7-Celery_5.4-DC382D?style=flat-square&logo=redis&logoColor=white" alt="Redis" />
+  <img src="https://img.shields.io/badge/Auth-Argon2id_%2B_JWT_%2B_Google-7C3AED?style=flat-square&logo=google&logoColor=white" alt="Auth" />
+  <img src="https://img.shields.io/badge/Deploy-Vercel_Services-000000?style=flat-square&logo=vercel&logoColor=white" alt="Vercel" />
+</p>
+
+<p>
+  <a href="#-overview"><strong>Overview</strong></a> ·
+  <a href="#-architecture"><strong>Architecture</strong></a> ·
+  <a href="#-core-verification-mechanisms"><strong>Mechanisms</strong></a> ·
+  <a href="#-key-features"><strong>Features</strong></a> ·
+  <a href="#-api-reference"><strong>API</strong></a> ·
+  <a href="#-quick-start"><strong>Quick Start</strong></a> ·
+  <a href="#-deployment"><strong>Deployment</strong></a>
+</p>
+
+</div>
+
 ---
 
-## Overview
+## 🔍 Overview
 
-**VERITAS AI** is a production-oriented, modular monolithic platform engineered to support evidence-driven claim decomposition, adversarial multi-agent debate, duplicate-source detection, claim dependency analysis, and explainable verdict synthesis.
+**VERITAS AI** is a production-oriented, modular monolithic platform engineered for evidence-driven claim decomposition, adversarial multi-agent debate, duplicate-source detection, claim dependency tracking, and explainable verdict synthesis.
 
-### Architectural Boundary (Multi-Developer Design)
+### Multi-Developer Architectural Boundary
 
-VERITAS AI enforces a strict separation between **platform infrastructure** and **AI agent reasoning**:
-
-- **This Repository (Core Platform)**: Provides authentication, authorization, project/query management, normalized PostgreSQL + `pgvector` persistence, audit logging, verification infrastructure, REST APIs, and the React SaaS workspace.
-- **External Agent Services (Independent Development)**: The **Researcher Agent**, **Adversarial Challenger Agent**, and **Evidence Verification Agent** are developed independently and plugged into the platform through standardized contracts in [`backend/app/integrations/agents/`](backend/app/integrations/agents/README.md).
-- **Zero Simulated Intelligence**: The core platform never fabricates AI responses, evidence, debate rounds, or verdicts. When external agents are not registered, agent execution endpoints return an explicit `503 Service Unavailable` (`agent_not_configured`), and the UI clearly displays the disconnected state.
+| Responsibility | Scope |
+| :--- | :--- |
+| **Core Platform (This Repo)** | Auth (Email/Password + Google OAuth), RBAC, project/query workspace, PostgreSQL + `pgvector` persistence, audit logs, verification infrastructure, REST API (`/api/v1`), and React SaaS UI. |
+| **External AI Agents (Independent)** | **Researcher Agent**, **Adversarial Challenger Agent**, and **Evidence Verification Agent** connect via typed contracts in [`backend/app/integrations/agents/`](backend/app/integrations/agents/README.md). |
+| **Zero Simulated Intelligence** | No fabricated verdicts, evidence, or debate rounds. Unconnected agents explicitly return `503 Service Unavailable` (`agent_not_configured`), and the UI displays individual per-agent connection states. |
 
 ---
 
-## System Architecture
+## 🏗 Architecture
 
 ```text
 +-------------------------------------------------------------------------+
-|                        Frontend (React + TypeScript)                    |
-|   Vite · Tailwind CSS · TanStack Query · React Router · Zod · RHF       |
+|               Frontend (React 18 · TypeScript · Vite)                   |
+|   Light Glassmorphism · 3D Stage · TanStack Query · React Hook Form     |
 +------------------------------------+------------------------------------+
                                      | HTTPS / JSON (JWT Bearer)
                                      v
@@ -38,159 +76,205 @@ VERITAS AI enforces a strict separation between **platform infrastructure** and 
           v                                                     v
 +-----------------------------+               +-----------------------------+
 |     Domain Services         |               |  Agent Integration Boundary |
-|  Auth · Project · Query     |               |  AgentContract (ABC)        |
-|  VerificationService        |<------------->|  AgentRegistryAdapter       |
-|  Repositories (Async ORM)   |               |  (503 until registered)     |
+|  Auth (+ Google OAuth)      |               |  AgentContract (ABC)        |
+|  Project · Query · Verify   |<------------->|  AgentRegistryAdapter       |
+|  Async SQLAlchemy 2.0 ORM   |               |  (503 until registered)     |
 +--------------+--------------+               +-----------------------------+
                |
      +---------+-------------------+
      v                             v
 +--------------------------+  +--------------------------+
 | PostgreSQL 16 + pgvector |  |   Redis 7 + Celery       |
-| 13 Normalized Tables     |  |   Broker & Result Store  |
+| SQLite for local/testing |  |   Broker & Result Store  |
 +--------------------------+  +--------------------------+
 ```
 
 ---
 
-## Core Verification Mechanisms
+## 🧠 Core Verification Mechanisms
 
-1. **Proof-Carrying Answers**
-   - Binds each decomposed `Claim` to one or more `Evidence` passages via `ClaimEvidence` associations (`supporting`, `contradicting`, `neutral`).
-   - Tracks source provenance, citation references, confidence scores, and passage SHA-256 hashes.
-2. **Copy Check**
-   - Performs canonical URL normalization (stripping tracking parameters such as `utm_*`, `fbclid`, `gclid`, normalizing hosts/paths) and SHA-256 content hashing.
-   - Automatically groups exact-hash duplicates under a shared `duplicate_group_id` and provides a `NearDuplicateDetector` protocol interface for future semantic similarity.
-3. **Chain Check**
-   - Maintains a directed acyclic graph (DAG) of `ClaimDependency` edges (`foundational`, `causal`, `temporal`, `definitional`, `supporting`).
-   - Enforces BFS cycle prevention on dependency creation and automatically flags downstream claims (`re_evaluation_required = true`) when a foundational claim's status changes.
-4. **Adaptive Debate Infrastructure**
-   - Persists claim uncertainty scores, evidence sufficiency metrics, contradiction counts, investigation statuses, and round-by-round `DebateMessage` records (`position_before` -> `position_after`, `evidence_references`, `execution_metadata`).
+<table>
+  <tr>
+    <td width="50%">
+      <strong>1. Proof-Carrying Answers</strong><br/>
+      Links every decomposed <code>Claim</code> to supporting, contradicting, or neutral <code>Evidence</code> passages with source provenance, citations, confidence scores, and SHA-256 passage hashes.
+    </td>
+    <td width="50%">
+      <strong>2. Copy Check</strong><br/>
+      Canonicalizes URLs (stripping <code>utm_*</code>, <code>fbclid</code>, <code>gclid</code>) and hashes normalized content with SHA-256 to group exact duplicates under a shared <code>duplicate_group_id</code>.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%">
+      <strong>3. Chain Check</strong><br/>
+      Maintains a directed acyclic graph (DAG) of <code>ClaimDependency</code> edges with BFS cycle prevention and automatic downstream <code>re_evaluation_required</code> flags.
+    </td>
+    <td width="50%">
+      <strong>4. Adaptive Debate Infrastructure</strong><br/>
+      Stores uncertainty scores, evidence sufficiency, contradiction counts, and round-by-round <code>DebateMessage</code> revisions (<code>position_before → position_after</code>).
+    </td>
+  </tr>
+</table>
 
 ---
 
-## Technology Stack
+## ✨ Key Features
 
-| Layer | Technologies |
+- **Authentication & Security**
+  - Registration with **First Name**, **Last Name**, **Contact Number** (country code selector), **Email**, **Confirm Password**, and live **Password Strength Meter**.
+  - **Sign up / Sign in with Google** powered by Google Identity Services with server-side ID-token verification (`aud`, `iss`, `email_verified`).
+  - **Argon2id** password hashing, short-lived JWT access tokens, rotating refresh tokens with reuse detection, RBAC, and immutable `audit_logs`.
+- **Upgraded New Verification Workspace**
+  - Searchable & filterable **Project Selection** (plus **Continue without a project** standalone mode) and **Quick Create Project** card with category & tags.
+  - 10 verification categories, priority (`Low`/`Normal`/`High`), research depth (`Standard`/`Detailed`/`Comprehensive`), preferred evidence type, background context, and example multi-part query templates.
+  - **Supplied Source URLs** with HTTP/HTTPS validation, duplicate prevention, and explicit `pending_agent_retrieval` state.
+  - **Verification Readiness Panel**, `Idempotency-Key` duplicate-submission protection, and individual **3-Agent Connection Status** badges.
+- **Enterprise SaaS Frontend**
+  - Crisp light glassmorphism UI with an interactive 3D verification engine hero, tilt cards, collapsible desktop sidebar, responsive mobile drawer, and `prefers-reduced-motion` accessibility.
+
+---
+
+## 📡 API Reference
+
+Interactive Swagger docs are served at **`/docs`** and ReDoc at **`/redoc`**.
+
+<details>
+<summary><strong>Click to expand all <code>/api/v1</code> endpoint groups</strong></summary>
+
+| Domain | Endpoints |
 | :--- | :--- |
-| **Backend** | Python 3.12+, FastAPI, SQLAlchemy 2.0 (async), Pydantic v2, Alembic, Structlog |
-| **Database & Vector** | PostgreSQL 16, `pgvector` (1536-dim vector-ready evidence column), `asyncpg` |
-| **Caching & Workers** | Redis 7, Celery 5.4 |
-| **Security** | Argon2id (`argon2-cffi`), JWT access & refresh-token rotation (`PyJWT`), RBAC |
-| **Frontend** | React 18, TypeScript, Vite, Tailwind CSS, TanStack Query, React Router, React Hook Form, Zod, Framer Motion |
-| **DevOps & QA** | Docker, Docker Compose, Nginx, Pytest, `pytest-asyncio`, `aiosqlite`, Ruff, GitHub Actions |
+| **Root & Health** | `GET /` · `GET /api/v1/health` · `GET /api/v1/health/ready` |
+| **Authentication** | `POST /auth/register` · `POST /auth/login` · `POST /auth/google` · `POST /auth/refresh` · `POST /auth/logout` · `GET /auth/me` |
+| **Users** | `GET /users/me` · `PATCH /users/me` · `POST /users/me/password` |
+| **Projects** | `POST /projects` · `GET /projects` · `GET /projects/{id}` · `PATCH /projects/{id}` · `DELETE /projects/{id}` |
+| **Queries** | `POST /queries` *(supports `Idempotency-Key`)* · `GET /queries` · `GET /queries/{id}` · `GET /queries/{id}/status` · `GET /queries/{id}/results` |
+| **Claims & Chain Check** | `GET /queries/{id}/claims` · `GET /queries/{id}/claims/graph` · `POST /claims/dependencies` · `GET /claims/{id}` |
+| **Evidence & Copy Check** | `GET /claims/{id}/evidence` · `GET /evidence` · `GET /evidence/{id}` · `GET /evidence/duplicates` |
+| **Debates & Verdicts** | `GET /queries/{id}/debate` · `GET /debates/{id}` · `GET /debates/{id}/messages` · `GET /queries/{id}/verdict` · `GET /verdicts/{id}` |
+| **History & Audit** | `GET /history` · `GET /history/{id}` · `GET /history/audit` |
+| **Agent Integration** | `GET /agents/status` · `POST /agents/{role}/execute` |
 
----
+</details>
 
-## Repository Structure
+<details>
+<summary><strong>Click to expand Repository Structure</strong></summary>
 
 ```text
 .
 ├── backend/
 │   ├── app/
-│   │   ├── api/v1/endpoints/      # Versioned REST endpoints
-│   │   ├── core/                  # Config, security, DB, logging, exceptions, middleware
-│   │   ├── integrations/agents/   # Agent contracts, schemas, adapter registry, integration guide
-│   │   ├── models/                # SQLAlchemy 2.0 models (Users, Projects, Queries, Claims, etc.)
-│   │   ├── repositories/          # Async data access layer
-│   │   ├── schemas/               # Pydantic v2 request/response schemas
-│   │   ├── services/              # Auth, Project, Query, and Verification business logic
-│   │   ├── workers/               # Celery app and background tasks
-│   │   └── main.py                # FastAPI application factory
-│   ├── migrations/                # Alembic migrations (0001_initial_schema)
-│   ├── tests/                     # Isolated Pytest suite
+│   │   ├── api/v1/endpoints/      # Auth, Users, Projects, Queries, Claims, Evidence, Debates, Verdicts, History, Agents, Health
+│   │   ├── core/                  # Config, Security, Async DB (SQLite/Postgres + NullPool), Logging, Exceptions, Middleware
+│   │   ├── integrations/agents/   # AgentContract, Pydantic schemas, AgentRegistryAdapter, Integration README
+│   │   ├── models/                # SQLAlchemy 2.0 models (Users, Projects, Queries, Claims, Sources, Evidence, Debates, Verdicts, Audit)
+│   │   ├── repositories/          # Async data-access layer
+│   │   ├── schemas/               # Pydantic v2 validation & response contracts
+│   │   ├── services/              # AuthService (+ Google OAuth), ProjectService, QueryService, VerificationService
+│   │   ├── workers/               # Celery app & tasks
+│   │   └── main.py                # FastAPI ASGI application entrypoint (app.main:app)
+│   ├── migrations/                # Alembic migrations (0001 → 0003)
+│   ├── tests/                     # Isolated async Pytest suite
 │   ├── Dockerfile
-│   ├── pyproject.toml
 │   └── requirements.txt
 ├── frontend/
 │   ├── src/
-│   │   ├── components/ui/         # Reusable UI primitives & status badges
-│   │   ├── hooks/                 # Auth context & hooks
-│   │   ├── layouts/               # Authenticated dashboard shell
-│   │   ├── pages/                 # Landing, Auth, Dashboard, Verify, Workspace, Evidence, Verdict, History, Settings
-│   │   ├── routes/                # Protected & public routing
-│   │   ├── services/              # Centralized API client with automatic JWT refresh
-│   │   └── types/                 # Synchronized TypeScript API contracts
+│   │   ├── components/3d/         # Interactive HeroVerification3D stage
+│   │   ├── components/auth/       # GoogleSignInButton (Google Identity Services)
+│   │   ├── components/ui/         # Glass cards, TiltCard3D, StatusBadge, AgentDisconnectedBanner, VeritasLogo
+│   │   ├── hooks/                 # AuthProvider & useAuth
+│   │   ├── layouts/               # Collapsible DashboardLayout
+│   │   ├── pages/                 # Landing, Auth, Dashboard, New Verification, Workspace, Evidence, Verdict, History, Settings
+│   │   ├── services/              # Centralized apiClient (relative /api/v1 + JWT refresh) & veritasApi
+│   │   └── types/                 # Synchronized TypeScript API types
 │   ├── Dockerfile
 │   ├── nginx.conf
 │   └── package.json
-├── .github/workflows/ci.yml       # Automated backend & frontend CI pipeline
-├── .env.example                   # Environment variable template
-└── docker-compose.yml             # Full-stack container orchestration
+├── .github/workflows/ci.yml       # CI pipeline (Ruff, Pytest, TypeScript & Vite build)
+├── .env.example                   # Environment template
+├── docker-compose.yml             # Full-stack local orchestration
+└── vercel.json                    # Vercel Services multi-service config
 ```
 
----
-
-## API Surface (`/api/v1`)
-
-Interactive OpenAPI documentation is available at `/docs` and ReDoc at `/redoc` when the backend is running.
-
-- **Authentication**: `POST /auth/register`, `POST /auth/login`, `POST /auth/refresh`, `POST /auth/logout`, `GET /auth/me`
-- **Users**: `GET /users/me`, `PATCH /users/me`, `POST /users/me/password`
-- **Projects**: `POST /projects`, `GET /projects`, `GET /projects/{id}`, `PATCH /projects/{id}`, `DELETE /projects/{id}`
-- **Queries**: `POST /queries`, `GET /queries`, `GET /queries/{id}`, `GET /queries/{id}/status`, `GET /queries/{id}/results`
-- **Claims & Chain Check**: `GET /queries/{id}/claims`, `GET /queries/{id}/claims/graph`, `POST /claims/dependencies`, `GET /claims/{id}`
-- **Evidence & Copy Check**: `GET /claims/{id}/evidence`, `GET /evidence`, `GET /evidence/{id}`, `GET /evidence/duplicates`
-- **Debates & Verdicts**: `GET /queries/{id}/debate`, `GET /debates/{id}`, `GET /debates/{id}/messages`, `GET /queries/{id}/verdict`, `GET /verdicts/{id}`
-- **History & Audit**: `GET /history`, `GET /history/{id}`, `GET /history/audit`
-- **Agent Integration**: `GET /agents/status`, `POST /agents/{role}/execute`
-- **Health**: `GET /health`, `GET /health/ready`
+</details>
 
 ---
 
-## Security Controls
+## 🚀 Quick Start
 
-- **Password Storage**: Argon2id hashing (`time_cost=3`, `memory_cost=65536`, `parallelism=4`).
-- **Token Lifecycle**: Short-lived JWT access tokens + rotating refresh tokens stored as SHA-256 hashes with automatic reuse detection (revoking all user sessions if a rotated token is replayed).
-- **Access Control**: Role-based access control (`user`, `researcher`, `admin`) and strict resource ownership validation on all project, query, claim, debate, and verdict endpoints.
-- **HTTP Hardening**: `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Cache-Control: no-store` on auth routes, strict CORS, request payload size limits, and per-IP sliding-window rate limiting.
-- **Auditability**: Immutable `audit_logs` records for registration, login, logout, password changes, project mutations, query submissions, evidence attachments, and claim status transitions.
+<details open>
+<summary><strong>Option 1: Local Development (PowerShell / Bash)</strong></summary>
 
----
-
-## Getting Started
-
-### Option 1: Docker Compose (Recommended for Full Stack)
-
-1. Copy the environment template and set a strong `SECRET_KEY`:
-   ```bash
-   cp .env.example .env
-   ```
-2. Build and start PostgreSQL (`pgvector`), Redis, Backend API, Celery Worker, and Frontend:
-   ```bash
-   docker compose up --build
-   ```
-3. Access the platform:
-   - **Frontend**: `http://localhost:5173`
-   - **Backend Swagger UI**: `http://localhost:8000/docs`
-
-### Option 2: Local Development (Without Docker)
-
-#### Backend
-```bash
+#### 1. Backend (`http://127.0.0.1:8000`)
+```powershell
 cd backend
 python -m venv .venv
-# Windows: .venv\Scripts\activate
-# Linux/macOS: source .venv/bin/activate
+.\.venv\Scripts\Activate.ps1   # Linux/macOS: source .venv/bin/activate
 pip install -r requirements.txt
-uvicorn app.main:app --reload
+.\.venv\Scripts\uvicorn.exe app.main:app --host 127.0.0.1 --port 8000 --reload
 ```
+> By default, setting `DATABASE_URL=sqlite+aiosqlite:///./veritas_local.db` in `backend/.env` lets you run locally without installing PostgreSQL or Redis.
 
-#### Frontend
-```bash
+#### 2. Frontend (`http://localhost:5173`)
+```powershell
 cd frontend
 npm install
 npm run dev
 ```
 
----
+</details>
 
-## Testing & Quality Checks
-
-The backend test suite runs in complete isolation (no external LLM APIs, PostgreSQL, or Redis required) using an in-memory `aiosqlite` database:
+<details>
+<summary><strong>Option 2: Docker Compose (PostgreSQL + pgvector + Redis)</strong></summary>
 
 ```bash
-# Backend lint & unit/integration tests
+cp .env.example .env
+# Set a strong SECRET_KEY in .env
+docker compose up --build
+```
+- **Frontend**: `http://localhost:5173`
+- **Backend Swagger UI**: `http://localhost:8000/docs`
+
+</details>
+
+<details>
+<summary><strong>Option 3: Google OAuth Setup (Sign in / Sign up with Google)</strong></summary>
+
+1. Create an **OAuth 2.0 Client ID (Web application)** in [Google Cloud Console → Credentials](https://console.cloud.google.com/apis/credentials).
+2. Add your **Authorized JavaScript origins** (no trailing slash):
+   - `http://localhost:5173`
+   - `http://127.0.0.1:5173`
+   - `https://veritas-ai-sigma-lime.vercel.app`
+3. Add the **same Client ID** to:
+   - `backend/.env`: `GOOGLE_CLIENT_ID=<your-client-id>.apps.googleusercontent.com`
+   - `frontend/.env`: `VITE_GOOGLE_CLIENT_ID=<your-client-id>.apps.googleusercontent.com`
+4. Restart both servers (or add both variables in Vercel and redeploy).
+
+</details>
+
+---
+
+## ☁️ Deployment
+
+This repository includes a root [`vercel.json`](vercel.json) configured for **Vercel Services**:
+- `backend/` (`framework: "fastapi"`, `entrypoint: "app.main:app"`) handles `/api` and `/api/(.*)`.
+- `frontend/` (`framework: "vite"`) serves the React SPA for `/(.*)`.
+- The backend automatically normalizes `postgres://` / `postgresql://` URLs to `postgresql+asyncpg://`, translates `sslmode=require` for `asyncpg`, and enables `NullPool` on Vercel serverless.
+
+**Required Vercel Environment Variables (Production):**
+- `DATABASE_URL` — Cloud PostgreSQL connection string (`pgvector` enabled)
+- `SECRET_KEY` — Strong random JWT signing secret
+- `APP_ENV=production`
+- `ALLOWED_ORIGINS=https://veritas-ai-sigma-lime.vercel.app`
+- `GOOGLE_CLIENT_ID` & `VITE_GOOGLE_CLIENT_ID` *(for Google Sign-In)*
+
+Run `alembic upgrade head` once against your cloud database after deploying.
+
+---
+
+## ✅ Testing & Quality
+
+```bash
+# Backend lint & isolated test suite (11/11 tests, no external DB/LLM required)
 cd backend
 ruff check app tests
 pytest tests -v
@@ -202,6 +286,6 @@ npm run build
 
 ---
 
-## Agent Integration
+## 🤝 Agent Integration
 
-To connect the **Researcher**, **Adversarial Challenger**, and **Evidence Verification** agents, refer to [`backend/app/integrations/agents/README.md`](backend/app/integrations/agents/README.md) for the `AgentContract` interface, `AgentInputPayload` / `AgentOutputPayload` schemas, registration via `get_agent_adapter()`, and error-handling conventions.
+To connect the **Researcher**, **Adversarial Challenger**, and **Evidence Verification** agents, read [`backend/app/integrations/agents/README.md`](backend/app/integrations/agents/README.md) for the `AgentContract` ABC, payload schemas, registration via `get_agent_adapter()`, and error-handling protocol.
