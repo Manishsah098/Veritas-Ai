@@ -48,6 +48,8 @@ class Settings(BaseSettings):
     AGENT_INTEGRATION_ENABLED: bool = False
     AGENT_WEBHOOK_SECRET: str = ""
 
+    GOOGLE_CLIENT_ID: str = ""
+
     @field_validator("DATABASE_URL", mode="before")
     @classmethod
     def normalize_database_url(cls, value: str) -> str:

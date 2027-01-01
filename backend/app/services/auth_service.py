@@ -1,11 +1,14 @@
+import secrets
 from datetime import datetime, timezone
 from typing import Optional
 from uuid import UUID
 
+import httpx
+from fastapi import status
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.config import get_settings
-from app.core.exceptions import ConflictError, UnauthorizedError
+from app.core.exceptions import AppException, ConflictError, UnauthorizedError
 from app.core.security import (
     create_access_token,
     create_refresh_token,
@@ -89,6 +92,78 @@ class AuthService:
             ip_address=ip_address,
         )
         return tokens
+
+    async def google_auth(
+        self, credential: str, ip_address: Optional[str] = None
+    ) -> TokenResponse:
+        settings = get_settings()
+        if not settings.GOOGLE_CLIENT_ID:
+            raise AppException(
+                message="Google Sign-In is not configured on this server. Set GOOGLE_CLIENT_ID in the environment.",
+                status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+                code="google_auth_not_configured",
+            )
+
+        try:
+            async with httpx.AsyncClient(timeout=10.0) as http_client:
+                resp = await http_client.get(
+                    "https://oauth2.googleapis.com/tokeninfo",
+                    params={"id_token": credential},
+                )
+        except httpx.HTTPError as exc:
+            raise UnauthorizedError("Unable to verify Google token at this time") from exc
+
+        if resp.status_code != 200:
+            raise UnauthorizedError("Invalid Google authentication token")
+
+        info = resp.json()
+        if info.get("aud") != settings.GOOGLE_CLIENT_ID:
+            raise UnauthorizedError("Google token audience mismatch")
+        if info.get("iss") not in ("accounts.google.com", "https://accounts.google.com"):
+            raise UnauthorizedError("Invalid Google token issuer")
+        if str(info.get("email_verified")).lower() != "true":
+            raise UnauthorizedError("Google account email is not verified")
+
+        email = str(info.get("email") or "").lower().strip()
+        if not email:
+            raise UnauthorizedError("Google token missing email claim")
+
+        user = await self.users.get_by_email(email)
+        if user is None:
+            given = sanitize_text(info["given_name"]) if info.get("given_name") else None
+            family = sanitize_text(info["family_name"]) if info.get("family_name") else None
+            raw_name = info.get("name") or " ".join(p for p in (given, family) if p) or email.split("@")[0]
+            user = await self.users.create(
+                User(
+                    email=email,
+                    full_name=sanitize_text(raw_name),
+                    first_name=given,
+                    last_name=family,
+                    password_hash=hash_password(secrets.token_urlsafe(32)),
+                    role=UserRole.USER,
+                    is_active=True,
+                )
+            )
+            await self.audit.record(
+                action="user.registered_google",
+                resource_type="user",
+                user_id=user.id,
+                resource_id=str(user.id),
+                details={"email": user.email},
+                ip_address=ip_address,
+            )
+        else:
+            if not user.is_active:
+                raise UnauthorizedError("Account is disabled")
+            await self.audit.record(
+                action="user.logged_in_google",
+                resource_type="user",
+                user_id=user.id,
+                resource_id=str(user.id),
+                ip_address=ip_address,
+            )
+
+        return await self._issue_token_pair(user)
 
     async def refresh(
         self, refresh_token: str, ip_address: Optional[str] = None

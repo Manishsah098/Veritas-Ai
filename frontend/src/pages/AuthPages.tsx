@@ -16,6 +16,7 @@ import {
   User as UserIcon,
 } from 'lucide-react'
 import { HeroVerification3D } from '@/components/3d/HeroVerification3D'
+import { GoogleSignInButton } from '@/components/auth/GoogleSignInButton'
 import { Button, ErrorState } from '@/components/ui/Primitives'
 import { VeritasLogo } from '@/components/ui/VeritasLogo'
 import { useAuth } from '@/hooks/useAuth'
@@ -160,7 +161,7 @@ function getPasswordStrength(pw: string): { score: number; label: string; color:
 }
 
 export function LoginPage() {
-  const { login } = useAuth()
+  const { login, loginWithGoogle } = useAuth()
   const navigate = useNavigate()
   const [serverError, setServerError] = useState<string | null>(null)
   const [showPassword, setShowPassword] = useState(false)
@@ -234,6 +235,22 @@ export function LoginPage() {
         <Button type="submit" disabled={isSubmitting} className="mt-2 w-full py-2.5">
           {isSubmitting ? 'Signing in...' : 'Sign In'}
         </Button>
+
+        <div className="relative my-2 flex items-center">
+          <div className="flex-grow border-t border-slate-200" />
+          <span className="mx-3 text-[11px] uppercase tracking-wider text-slate-400">or</span>
+          <div className="flex-grow border-t border-slate-200" />
+        </div>
+
+        <GoogleSignInButton
+          mode="signin_with"
+          onCredential={async (credential) => {
+            setServerError(null)
+            await loginWithGoogle(credential)
+            navigate('/dashboard')
+          }}
+          onError={(msg) => setServerError(msg)}
+        />
       </form>
       <p className="mt-6 text-center text-xs text-slate-500">
         No account yet?{' '}
@@ -246,7 +263,7 @@ export function LoginPage() {
 }
 
 export function RegisterPage() {
-  const { register: registerUser } = useAuth()
+  const { register: registerUser, loginWithGoogle } = useAuth()
   const navigate = useNavigate()
   const [countryCode, setCountryCode] = useState('+91')
   const [serverError, setServerError] = useState<string | null>(null)
@@ -288,6 +305,24 @@ export function RegisterPage() {
       title="Create your account"
       subtitle="Start verifying claims with traceable provenance"
     >
+      <div className="mb-4">
+        <GoogleSignInButton
+          mode="signup_with"
+          onCredential={async (credential) => {
+            setServerError(null)
+            await loginWithGoogle(credential)
+            navigate('/dashboard')
+          }}
+          onError={(msg) => setServerError(msg)}
+        />
+        <div className="relative mt-4 flex items-center">
+          <div className="flex-grow border-t border-slate-200" />
+          <span className="mx-3 text-[11px] uppercase tracking-wider text-slate-400">
+            or sign up with email
+          </span>
+          <div className="flex-grow border-t border-slate-200" />
+        </div>
+      </div>
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
         {serverError && <ErrorState message={serverError} />}
 

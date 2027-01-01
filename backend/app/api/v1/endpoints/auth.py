@@ -6,6 +6,7 @@ from app.core.database import get_db
 from app.models.user import User
 from app.schemas.auth import (
     AuthUserResponse,
+    GoogleAuthRequest,
     LoginRequest,
     LogoutRequest,
     RefreshRequest,
@@ -47,6 +48,19 @@ async def login(
     return await AuthService(db).login(
         email=payload.email,
         password=payload.password,
+        ip_address=ip,
+    )
+
+
+@router.post("/google", response_model=TokenResponse)
+async def google_auth(
+    payload: GoogleAuthRequest,
+    request: Request,
+    db: AsyncSession = Depends(get_db),
+) -> TokenResponse:
+    ip = request.client.host if request.client else None
+    return await AuthService(db).google_auth(
+        credential=payload.credential,
         ip_address=ip,
     )
 

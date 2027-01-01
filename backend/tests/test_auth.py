@@ -56,3 +56,74 @@ async def test_logout_and_unauthorized_access(client: AsyncClient, register_and_
         json={"refresh_token": session["tokens"]["refresh_token"]},
     )
     assert refresh_after.status_code == 401
+
+
+@pytest.mark.asyncio
+async def test_google_auth_returns_503_when_unconfigured(client: AsyncClient) -> None:
+    res = await client.post(
+        "/api/v1/auth/google",
+        json={"credential": "dummy-google-id-token-value"},
+    )
+    assert res.status_code == 503
+    assert res.json()["error"]["code"] == "google_auth_not_configured"
+
+
+@pytest.mark.asyncio
+async def test_google_auth_creates_user_and_issues_tokens(
+    client: AsyncClient, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from app.core.config import get_settings
+
+    monkeypatch.setenv("GOOGLE_CLIENT_ID", "test-google-client-id.apps.googleusercontent.com")
+    get_settings.cache_clear()
+
+    class _MockResponse:
+        status_code = 200
+
+        @staticmethod
+        def json() -> dict:
+            return {
+                "aud": "test-google-client-id.apps.googleusercontent.com",
+                "iss": "https://accounts.google.com",
+                "email": "google.user@veritas.ai",
+                "email_verified": "true",
+                "given_name": "Grace",
+                "family_name": "Hopper",
+                "name": "Grace Hopper",
+            }
+
+    class _MockAsyncClient:
+        def __init__(self, *args, **kwargs) -> None:
+            pass
+
+        async def __aenter__(self):
+            return self
+
+        async def __aexit__(self, *args) -> None:
+            pass
+
+        async def get(self, *args, **kwargs):
+            return _MockResponse()
+
+    import app.services.auth_service as auth_service_mod
+
+    monkeypatch.setattr(auth_service_mod.httpx, "AsyncClient", _MockAsyncClient)
+    try:
+        res = await client.post(
+            "/api/v1/auth/google",
+            json={"credential": "valid-mock-google-id-token"},
+        )
+        assert res.status_code == 200, res.text
+        tokens = res.json()
+        assert "access_token" in tokens and "refresh_token" in tokens
+
+        me = await client.get(
+            "/api/v1/auth/me",
+            headers={"Authorization": f"Bearer {tokens['access_token']}"},
+        )
+        assert me.status_code == 200
+        assert me.json()["email"] == "google.user@veritas.ai"
+        assert me.json()["first_name"] == "Grace"
+        assert me.json()["last_name"] == "Hopper"
+    finally:
+        get_settings.cache_clear()

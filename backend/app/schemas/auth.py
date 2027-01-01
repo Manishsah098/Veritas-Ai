@@ -20,6 +20,10 @@ class LoginRequest(BaseModel):
     password: str = Field(..., min_length=1, max_length=128)
 
 
+class GoogleAuthRequest(BaseModel):
+    credential: str = Field(..., min_length=10, description="Google Identity Services ID token")
+
+
 class RefreshRequest(BaseModel):
     refresh_token: str = Field(..., min_length=10)
 

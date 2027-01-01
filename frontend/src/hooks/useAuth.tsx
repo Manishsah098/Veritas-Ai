@@ -22,6 +22,7 @@ interface AuthContextValue {
   isLoading: boolean
   isAuthenticated: boolean
   login: (email: string, password: string) => Promise<void>
+  loginWithGoogle: (credential: string) => Promise<void>
   register: (payload: RegisterPayload) => Promise<void>
   logout: () => Promise<void>
 }
@@ -50,6 +51,14 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const login = async (email: string, password: string) => {
     const tokens = await veritasApi.login({ email, password })
+    setTokens(tokens)
+    setHasToken(true)
+    const me = await veritasApi.getMe()
+    queryClient.setQueryData(['auth', 'me'], me)
+  }
+
+  const loginWithGoogle = async (credential: string) => {
+    const tokens = await veritasApi.googleAuth(credential)
     setTokens(tokens)
     setHasToken(true)
     const me = await veritasApi.getMe()
@@ -89,6 +98,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         isLoading: hasToken && isLoading && !user,
         isAuthenticated: Boolean(user),
         login,
+        loginWithGoogle,
         register,
         logout,
       }}

@@ -32,6 +32,11 @@ export const veritasApi = {
     apiRequest<User>('/auth/register', { method: 'POST', body: JSON.stringify(data) }),
   login: (data: { email: string; password: string }) =>
     apiRequest<TokenResponse>('/auth/login', { method: 'POST', body: JSON.stringify(data) }),
+  googleAuth: (credential: string) =>
+    apiRequest<TokenResponse>('/auth/google', {
+      method: 'POST',
+      body: JSON.stringify({ credential }),
+    }),
   logout: (refresh_token?: string | null) =>
     apiRequest<{ message: string }>('/auth/logout', {
       method: 'POST',
