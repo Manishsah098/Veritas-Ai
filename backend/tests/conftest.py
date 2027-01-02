@@ -9,6 +9,7 @@ from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_asyn
 os.environ["APP_ENV"] = "test"
 os.environ["SECRET_KEY"] = "test_secret_key_for_pytest_suite_32bytes_min"
 os.environ["DATABASE_URL"] = "sqlite+aiosqlite:///./test_veritas.db"
+os.environ["GOOGLE_CLIENT_ID"] = ""
 
 from app.core.database import Base, get_db  # noqa: E402
 from app.integrations.agents.adapter import get_agent_adapter  # noqa: E402
